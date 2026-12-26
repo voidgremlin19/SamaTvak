@@ -1,0 +1,9 @@
+name: ritu_engine
+description: Pure Dart engine for Ritu - cycle math, scan metrics, rules, curve/warning.
+version: 0.1.0
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dev_dependencies:
+  test: ^1.25.0
+  lints: ^4.0.0
