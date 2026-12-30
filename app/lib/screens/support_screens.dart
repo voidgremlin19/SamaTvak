@@ -252,7 +252,7 @@ class _LogPeriodScreenState extends State<LogPeriodScreen> {
                         _error!,
                         textAlign: TextAlign.center,
                         style: RituText.bodyMd.copyWith(
-                          color: RituColors.error,
+                          color: context.ritu.error,
                         ),
                       ),
                       SecondaryPillButton(
@@ -276,18 +276,18 @@ class _LogPeriodScreenState extends State<LogPeriodScreen> {
               if (_error != null && _calendar != null)
                 Text(
                   _error!,
-                  style: RituText.labelSm.copyWith(color: RituColors.error),
+                  style: RituText.labelSm.copyWith(color: context.ritu.error),
                 ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 spacing: RituSpacing.md,
                 children: [
                   _LegendDot(
-                    color: RituColors.primaryContainer,
+                    color: context.ritu.primaryContainer,
                     label: 'Logged start',
                   ),
                   _LegendDot(
-                    color: RituColors.auroraBlush.withValues(alpha: 0.5),
+                    color: context.ritu.auroraBlush.withValues(alpha: 0.5),
                     label: 'Predicted',
                   ),
                 ],
@@ -307,8 +307,8 @@ class _LogPeriodScreenState extends State<LogPeriodScreen> {
                 selectedIsStart ? Symbols.check_circle : Symbols.calendar_month,
                 size: 15,
                 color: selectedIsStart
-                    ? RituColors.success
-                    : RituColors.primaryContainer,
+                    ? context.ritu.success
+                    : context.ritu.primaryContainer,
                 fill: selectedIsStart ? 1 : 0,
               ),
               Expanded(
@@ -327,7 +327,7 @@ class _LogPeriodScreenState extends State<LogPeriodScreen> {
                       Text(
                         'Predicted period start based on your cycle.',
                         style: RituText.labelSm.copyWith(
-                          color: RituColors.onSurfaceVariant,
+                          color: context.ritu.onSurfaceVariant,
                         ),
                       ),
                   ],
@@ -339,7 +339,7 @@ class _LogPeriodScreenState extends State<LogPeriodScreen> {
         if (_actionError != null)
           Text(
             _actionError!,
-            style: RituText.bodyMd.copyWith(color: RituColors.error),
+            style: RituText.bodyMd.copyWith(color: context.ritu.error),
           ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -352,7 +352,7 @@ class _LogPeriodScreenState extends State<LogPeriodScreen> {
                 child: Text(
                   'No period starts logged yet. Pick the first day of your period above.',
                   style: RituText.bodyMd.copyWith(
-                    color: RituColors.onSurfaceVariant,
+                    color: context.ritu.onSurfaceVariant,
                   ),
                 ),
               )
@@ -391,7 +391,7 @@ class _LogPeriodScreenState extends State<LogPeriodScreen> {
                                         ? 'Estimated start'
                                         : 'Logged by you',
                                     style: RituText.labelSm.copyWith(
-                                      color: RituColors.onSurfaceVariant,
+                                      color: context.ritu.onSurfaceVariant,
                                     ),
                                   ),
                                 ],
@@ -411,7 +411,7 @@ class _LogPeriodScreenState extends State<LogPeriodScreen> {
                                 semanticLabel: 'Remove period start',
                                 size: 32,
                                 iconSize: 15,
-                                iconColor: RituColors.error,
+                                iconColor: context.ritu.error,
                                 onTap: () => _confirmRemove(periods[i]),
                               ),
                           ],
@@ -484,7 +484,7 @@ class _CalendarGrid extends StatelessWidget {
                   child: Text(
                     label,
                     style: RituText.labelSm.copyWith(
-                      color: RituColors.onSurfaceVariant,
+                      color: context.ritu.onSurfaceVariant,
                     ),
                   ),
                 ),
@@ -534,16 +534,16 @@ class _CalendarDayCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final foreground = disabled
-        ? RituColors.outline
+        ? context.ritu.outline
         : logged
-        ? RituColors.onPrimaryContainer
+        ? context.ritu.onPrimaryContainer
         : predicted
-        ? RituColors.onSecondaryContainer
-        : RituColors.onSurface;
+        ? context.ritu.onSecondaryContainer
+        : context.ritu.onSurface;
     final background = logged
-        ? RituColors.primaryContainer
+        ? context.ritu.primaryContainer
         : predicted
-        ? RituColors.secondaryContainer.withValues(alpha: 0.6)
+        ? context.ritu.secondaryContainer.withValues(alpha: 0.6)
         : Colors.transparent;
     final base = RituText.bodyMd.copyWith(
       color: foreground,
@@ -565,9 +565,9 @@ class _CalendarDayCell extends StatelessWidget {
           color: background,
           borderRadius: BorderRadius.circular(RituRadii.full),
           border: selected
-              ? Border.all(color: RituColors.primary, width: 2)
+              ? Border.all(color: context.ritu.primary, width: 2)
               : isToday
-              ? Border.all(color: RituColors.outlineVariant)
+              ? Border.all(color: context.ritu.outlineVariant)
               : null,
         ),
         child: Text('$day', style: base),
@@ -595,7 +595,7 @@ class _LegendDot extends StatelessWidget {
         ),
         Text(
           label,
-          style: RituText.labelSm.copyWith(color: RituColors.onSurfaceVariant),
+          style: RituText.labelSm.copyWith(color: context.ritu.onSurfaceVariant),
         ),
       ],
     );
@@ -677,9 +677,9 @@ class _BreakoutReportScreenState extends State<BreakoutReportScreen> {
                   semanticLabel: 'Go back',
                   onTap: () => Navigator.of(context).maybePop(),
                 ),
-                const RituPill(
+                RituPill(
                   label: 'Saved to your daily log',
-                  foregroundColor: RituColors.onSurfaceVariant,
+                  foregroundColor: context.ritu.onSurfaceVariant,
                 ),
               ],
             ),
@@ -687,7 +687,7 @@ class _BreakoutReportScreenState extends State<BreakoutReportScreen> {
             Text(
               'A note you can look back on — not a diagnosis.',
               style: RituText.bodyMd.copyWith(
-                color: RituColors.onSurfaceVariant,
+                color: context.ritu.onSurfaceVariant,
               ),
             ),
           ],
@@ -710,8 +710,8 @@ class _BreakoutReportScreenState extends State<BreakoutReportScreen> {
                   RituChip(
                     label: area,
                     selected: _areas.contains(area),
-                    selectedBackgroundColor: RituColors.secondaryContainer,
-                    selectedForegroundColor: RituColors.onSecondaryContainer,
+                    selectedBackgroundColor: context.ritu.secondaryContainer,
+                    selectedForegroundColor: context.ritu.onSecondaryContainer,
                     onTap: () => setState(() {
                       if (!_areas.add(area)) _areas.remove(area);
                     }),
@@ -761,12 +761,12 @@ class _BreakoutReportScreenState extends State<BreakoutReportScreen> {
           child: Row(
             spacing: RituSpacing.sm,
             children: [
-              const RituIcon(Symbols.info, size: 15, color: RituColors.warning),
+              RituIcon(Symbols.info, size: 15, color: context.ritu.warning),
               Expanded(
                 child: Text(
                   "One log entry is kept per day. Saving updates today's log note.",
                   style: RituText.bodyMd.copyWith(
-                    color: RituColors.onSurfaceVariant,
+                    color: context.ritu.onSurfaceVariant,
                   ),
                 ),
               ),
@@ -776,7 +776,7 @@ class _BreakoutReportScreenState extends State<BreakoutReportScreen> {
         if (_error != null)
           Text(
             _error!,
-            style: RituText.bodyMd.copyWith(color: RituColors.error),
+            style: RituText.bodyMd.copyWith(color: context.ritu.error),
           ),
       ],
     );
@@ -859,9 +859,9 @@ class _WeeklyCheckInScreenState extends State<WeeklyCheckInScreen> {
                   semanticLabel: 'Go back',
                   onTap: () => Navigator.of(context).maybePop(),
                 ),
-                const RituPill(
+                RituPill(
                   label: "Today's log",
-                  foregroundColor: RituColors.onSurfaceVariant,
+                  foregroundColor: context.ritu.onSurfaceVariant,
                   textStyle: RituText.labelSm,
                 ),
               ],
@@ -870,7 +870,7 @@ class _WeeklyCheckInScreenState extends State<WeeklyCheckInScreen> {
             Text(
               '3 quick questions — 15 seconds.',
               style: RituText.bodyMd.copyWith(
-                color: RituColors.onSurfaceVariant,
+                color: context.ritu.onSurfaceVariant,
               ),
             ),
           ],
@@ -904,8 +904,8 @@ class _WeeklyCheckInScreenState extends State<WeeklyCheckInScreen> {
               _QuestionChip(
                 label: answer,
                 selected: _breakout == answer,
-                selectedBackgroundColor: RituColors.secondaryContainer,
-                selectedForegroundColor: RituColors.onSecondaryContainer,
+                selectedBackgroundColor: context.ritu.secondaryContainer,
+                selectedForegroundColor: context.ritu.onSecondaryContainer,
                 onTap: () async {
                   setState(() => _breakout = answer);
                   if (answer == 'Yes — reported') {
@@ -921,17 +921,17 @@ class _WeeklyCheckInScreenState extends State<WeeklyCheckInScreen> {
           child: Row(
             spacing: RituSpacing.sm,
             children: [
-              const RituIcon(
+              RituIcon(
                 Symbols.check_circle,
                 size: 15,
-                color: RituColors.success,
+                color: context.ritu.success,
                 fill: 1,
               ),
               Expanded(
                 child: Text(
                   "Finishing updates today's log; details from a breakout report stay in the note.",
                   style: RituText.bodyMd.copyWith(
-                    color: RituColors.onSurfaceVariant,
+                    color: context.ritu.onSurfaceVariant,
                   ),
                 ),
               ),
@@ -941,7 +941,7 @@ class _WeeklyCheckInScreenState extends State<WeeklyCheckInScreen> {
         if (_error != null)
           Text(
             _error!,
-            style: RituText.bodyMd.copyWith(color: RituColors.error),
+            style: RituText.bodyMd.copyWith(color: context.ritu.error),
           ),
       ],
     );
@@ -975,15 +975,15 @@ class _QuestionChip extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
-    this.selectedBackgroundColor = RituColors.primaryContainer,
-    this.selectedForegroundColor = RituColors.onPrimaryContainer,
+    this.selectedBackgroundColor,
+    this.selectedForegroundColor,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
-  final Color selectedBackgroundColor;
-  final Color selectedForegroundColor;
+  final Color? selectedBackgroundColor;
+  final Color? selectedForegroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -996,7 +996,7 @@ class _QuestionChip extends StatelessWidget {
         vertical: RituSpacing.xs,
       ),
       shadow: false,
-      backgroundColor: RituColors.surfaceContainerLow,
+      backgroundColor: context.ritu.surfaceContainerLow,
       selectedBackgroundColor: selectedBackgroundColor,
       selectedForegroundColor: selectedForegroundColor,
     );
@@ -1058,7 +1058,7 @@ class _LogChangeScreenState extends State<LogChangeScreen> {
             Text(
               'Ritu tracks one change at a time.',
               style: RituText.bodyMd.copyWith(
-                color: RituColors.onSurfaceVariant,
+                color: context.ritu.onSurfaceVariant,
               ),
             ),
           ],
@@ -1097,7 +1097,7 @@ class _LogChangeScreenState extends State<LogChangeScreen> {
         if (_error != null)
           Text(
             _error!,
-            style: RituText.bodyMd.copyWith(color: RituColors.error),
+            style: RituText.bodyMd.copyWith(color: context.ritu.error),
           ),
         RituCard(
           padding: const EdgeInsets.all(RituSpacing.md),
@@ -1108,14 +1108,14 @@ class _LogChangeScreenState extends State<LogChangeScreen> {
               Text(
                 'RECENT LOGS',
                 style: RituText.labelSm.copyWith(
-                  color: RituColors.onSurfaceVariant,
+                  color: context.ritu.onSurfaceVariant,
                 ),
               ),
               if (logs.isEmpty)
                 Text(
                   'No logs yet.',
                   style: RituText.bodyMd.copyWith(
-                    color: RituColors.onSurfaceVariant,
+                    color: context.ritu.onSurfaceVariant,
                   ),
                 )
               else
@@ -1131,8 +1131,8 @@ class _LogChangeScreenState extends State<LogChangeScreen> {
                         overflow: TextOverflow.ellipsis,
                         style: RituText.bodyMd.copyWith(
                           color: logs.first == log
-                              ? RituColors.onSurface
-                              : RituColors.onSurfaceVariant,
+                              ? context.ritu.onSurface
+                              : context.ritu.onSurfaceVariant,
                           fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
@@ -1195,7 +1195,7 @@ class _ChangeCard extends StatelessWidget {
                         Text(
                           description,
                           style: RituText.bodyMd.copyWith(
-                            color: RituColors.onSurfaceVariant,
+                            color: context.ritu.onSurfaceVariant,
                           ),
                         ),
                       ],
@@ -1204,10 +1204,10 @@ class _ChangeCard extends StatelessWidget {
                 ],
               ),
             ),
-            const RituIcon(
+            RituIcon(
               Symbols.arrow_forward,
               size: 16,
-              color: RituColors.primaryContainer,
+              color: context.ritu.primaryContainer,
             ),
           ],
         ),
@@ -1397,7 +1397,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                     Text(
                       'Inactive items stay on your shelf but are not called in your plan.',
                       style: RituText.bodyMd.copyWith(
-                        color: RituColors.onSurfaceVariant,
+                        color: context.ritu.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -1418,7 +1418,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: RituSpacing.md,
             children: [
-              const IconBadge(
+              IconBadge(
                 icon: Symbols.shield,
                 size: 40,
                 iconSize: 16,
@@ -1437,14 +1437,14 @@ class _AddProductScreenState extends State<AddProductScreen> {
                           ? 'You marked ${recentActive.name} active on ${formatHumanYmd(recentActive.startedOn!)}. Starting another active within 14 days makes it harder to tell what caused a skin change.'
                           : 'No active product has been started in the last 14 days.',
                       style: RituText.bodyMd.copyWith(
-                        color: RituColors.onSurfaceVariant,
+                        color: context.ritu.onSurfaceVariant,
                       ),
                     ),
                     if (recentActive != null)
                       Text(
                         'You can still save this product; the guard is a heads-up, not a block.',
                         style: RituText.labelSm.copyWith(
-                          color: RituColors.onSurfaceVariant,
+                          color: context.ritu.onSurfaceVariant,
                         ),
                       ),
                   ],
@@ -1456,7 +1456,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
         if (_error != null)
           Text(
             _error!,
-            style: RituText.bodyMd.copyWith(color: RituColors.error),
+            style: RituText.bodyMd.copyWith(color: context.ritu.error),
           ),
       ],
     );
@@ -1561,7 +1561,7 @@ class SettingsScreen extends StatelessWidget {
       showRituSnack(
         context,
         value
-            ? 'Reminders on. Alerts appear in the app; device push is not enabled.'
+            ? 'Reminders on. You will get a daily notification at 9:00.'
             : 'Reminders off.',
       );
     } catch (error) {
@@ -1611,7 +1611,7 @@ class SettingsScreen extends StatelessWidget {
                 MascotCircle(
                   asset: 'assets/images/mascot_lock.jpg',
                   size: 56,
-                  backgroundColor: RituColors.surfaceContainerLow,
+                  backgroundColor: context.ritu.surfaceContainerLow,
                   shadow: RituShadows.sm,
                 ),
                 Expanded(
@@ -1632,8 +1632,8 @@ class SettingsScreen extends StatelessWidget {
                           RituPill(
                             label: profileMode,
                             shadow: false,
-                            backgroundColor: RituColors.secondaryContainer,
-                            foregroundColor: RituColors.onSecondaryContainer,
+                            backgroundColor: context.ritu.secondaryContainer,
+                            foregroundColor: context.ritu.onSecondaryContainer,
                             padding: const EdgeInsets.symmetric(
                               horizontal: RituSpacing.sm,
                               vertical: RituSpacing.xs,
@@ -1644,7 +1644,7 @@ class SettingsScreen extends StatelessWidget {
                       Text(
                         cycleText,
                         style: RituText.bodyMd.copyWith(
-                          color: RituColors.onSurfaceVariant,
+                          color: context.ritu.onSurfaceVariant,
                           fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
@@ -1653,7 +1653,7 @@ class SettingsScreen extends StatelessWidget {
                           user!.email,
                           overflow: TextOverflow.ellipsis,
                           style: RituText.labelSm.copyWith(
-                            color: RituColors.onSurfaceVariant,
+                            color: context.ritu.onSurfaceVariant,
                           ),
                         ),
                     ],
@@ -1689,10 +1689,10 @@ class SettingsScreen extends StatelessWidget {
           title: 'RITU',
           rows: [
             _SettingRow(
-              label: 'In-app reminders',
+              label: 'Daily reminders',
               trailingWidget: RituToggle(
                 value: user?.remindersEnabled ?? false,
-                semanticLabel: 'In-app reminders',
+                semanticLabel: 'Daily reminders',
                 onChanged: (value) => _setReminders(context, controller, value),
               ),
             ),
@@ -1823,7 +1823,7 @@ class _ChangePasswordDialogState extends State<_ChangePasswordDialog> {
               if (_error != null)
                 Text(
                   _error!,
-                  style: RituText.bodyMd.copyWith(color: RituColors.error),
+                  style: RituText.bodyMd.copyWith(color: context.ritu.error),
                 ),
             ],
           ),
@@ -2065,7 +2065,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     Text(
                       'With hormonal contraception, Ritu uses scan-only mode until you log period starts.',
                       style: RituText.bodyMd.copyWith(
-                        color: RituColors.onSurfaceVariant,
+                        color: context.ritu.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -2082,7 +2082,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         if (_error != null)
           Text(
             _error!,
-            style: RituText.bodyMd.copyWith(color: RituColors.error),
+            style: RituText.bodyMd.copyWith(color: context.ritu.error),
           ),
       ],
     );
@@ -2106,7 +2106,7 @@ class _SettingsSection extends StatelessWidget {
           child: Text(
             title,
             style: RituText.labelSm.copyWith(
-              color: RituColors.onSurfaceVariant,
+              color: context.ritu.onSurfaceVariant,
             ),
           ),
         ),
@@ -2159,11 +2159,11 @@ class _SettingRow extends StatelessWidget {
             child: Text(
               label,
               style: compact
-                  ? RituText.bodyMd.copyWith(color: RituColors.onSurfaceVariant)
+                  ? RituText.bodyMd.copyWith(color: context.ritu.onSurfaceVariant)
                   : RituText.bodyLg.copyWith(
                       color: destructive
-                          ? RituColors.error
-                          : RituColors.onSurface,
+                          ? context.ritu.error
+                          : context.ritu.onSurface,
                     ),
             ),
           ),
@@ -2172,13 +2172,13 @@ class _SettingRow extends StatelessWidget {
             Text(
               trailing!,
               style: RituText.labelSm.copyWith(
-                color: RituColors.onSurfaceVariant,
+                color: context.ritu.onSurfaceVariant,
                 fontFeatures: tabular
                     ? const [FontFeature.tabularFigures()]
                     : null,
               ),
             ),
-          if (icon != null) RituIcon(icon!, size: 15, color: RituColors.error),
+          if (icon != null) RituIcon(icon!, size: 15, color: context.ritu.error),
         ],
       ),
     );

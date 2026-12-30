@@ -61,24 +61,24 @@ class TodayScreen extends StatelessWidget {
             label: 'T-zone',
             value: zoneValue('tZone'),
             icon: Symbols.water_drop,
-            iconBackground: RituColors.surfaceVariant,
-            iconColor: RituColors.primary,
+            iconBackground: context.ritu.surfaceVariant,
+            iconColor: context.ritu.primary,
             onTap: () => _openReadings(context, scan != null),
           ),
           _ReadingData(
             label: 'L cheek',
             value: zoneValue('leftCheek'),
             icon: Symbols.flare,
-            iconBackground: RituColors.tertiaryContainer,
-            iconColor: RituColors.onTertiaryContainer,
+            iconBackground: context.ritu.tertiaryContainer,
+            iconColor: context.ritu.onTertiaryContainer,
             onTap: () => _openReadings(context, scan != null),
           ),
           _ReadingData(
             label: 'R cheek',
             value: zoneValue('rightCheek'),
             icon: Symbols.spa,
-            iconBackground: RituColors.secondaryContainer,
-            iconColor: RituColors.onSecondaryContainer,
+            iconBackground: context.ritu.secondaryContainer,
+            iconColor: context.ritu.onSecondaryContainer,
             onTap: () => _openReadings(context, scan != null),
           ),
           _ReadingData(
@@ -87,8 +87,8 @@ class TodayScreen extends StatelessWidget {
                 ? '${actionLabel(productCall.action)} today'
                 : 'Add a product',
             icon: productCall != null ? Symbols.science : Symbols.add,
-            iconBackground: RituColors.surfaceVariant,
-            iconColor: RituColors.primaryContainer,
+            iconBackground: context.ritu.surfaceVariant,
+            iconColor: context.ritu.primaryContainer,
             onTap: () =>
                 Navigator.of(context).pushReplacementNamed(RituRoutes.shelf),
           ),
@@ -123,20 +123,20 @@ class TodayScreen extends StatelessWidget {
             ),
             if (today.safety.seeDoctor)
               RituCard(
-                color: RituColors.error.withValues(alpha: 0.06),
+                color: context.ritu.error.withValues(alpha: 0.06),
                 border: Border.all(
-                  color: RituColors.error.withValues(alpha: 0.3),
+                  color: context.ritu.error.withValues(alpha: 0.3),
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: RituSpacing.md,
                   children: [
-                    const IconBadge(
+                    IconBadge(
                       icon: Symbols.medical_services,
                       size: 36,
                       iconSize: 16,
                       backgroundColor: Color(0x1ABA1A1A),
-                      iconColor: RituColors.error,
+                      iconColor: context.ritu.error,
                     ),
                     Expanded(
                       child: Column(
@@ -146,13 +146,13 @@ class TodayScreen extends StatelessWidget {
                           Text(
                             'Consider checking in with a clinician',
                             style: RituText.titleMd.copyWith(
-                              color: RituColors.error,
+                              color: context.ritu.error,
                             ),
                           ),
                           Text(
                             today.safety.message ?? 'Redness has stayed high across zones for 14 days. This is an observation, not a diagnosis.',
                             style: RituText.bodyMd.copyWith(
-                              color: RituColors.onSurfaceVariant,
+                              color: context.ritu.onSurfaceVariant,
                             ),
                           ),
                         ],
@@ -168,7 +168,7 @@ class TodayScreen extends StatelessWidget {
                 Text(
                   "How's your skin feeling today?",
                   style: RituText.headlineSm.copyWith(
-                    color: RituColors.onSurfaceVariant,
+                    color: context.ritu.onSurfaceVariant,
                   ),
                 ),
                 Text(
@@ -176,7 +176,7 @@ class TodayScreen extends StatelessWidget {
                       ? 'Day ${cycle.cycleDay} · ${cycle.phaseName} · ${cycle.confidenceName} confidence'
                       : 'Cycle not dated yet — ${cycle.label}',
                   style: RituText.bodyMd.copyWith(
-                    color: RituColors.onSurfaceVariant,
+                    color: context.ritu.onSurfaceVariant,
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
@@ -203,9 +203,9 @@ class TodayScreen extends StatelessWidget {
                       child: Text(
                         'View all',
                         style: RituText.labelSm.copyWith(
-                          color: RituColors.onSurfaceVariant,
+                          color: context.ritu.onSurfaceVariant,
                           decoration: TextDecoration.underline,
-                          decorationColor: RituColors.onSurfaceVariant,
+                          decorationColor: context.ritu.onSurfaceVariant,
                           decorationThickness: 1,
                         ),
                       ),
@@ -347,7 +347,7 @@ class _ReadingCard extends StatelessWidget {
                 Text(
                   data.value,
                   style: RituText.bodyMd.copyWith(
-                    color: RituColors.onSurfaceVariant,
+                    color: context.ritu.onSurfaceVariant,
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
@@ -420,14 +420,14 @@ class _FlareWindowCard extends StatelessWidget {
                 Text(
                   'Flare window',
                   style: RituText.labelSm.copyWith(
-                    color: RituColors.onSurfaceVariant,
+                    color: context.ritu.onSurfaceVariant,
                   ),
                 ),
                 Text(_flareStatus(today), style: RituText.titleMd),
                 Text(
                   hint,
                   style: RituText.bodyMd.copyWith(
-                    color: RituColors.onSurfaceVariant,
+                    color: context.ritu.onSurfaceVariant,
                   ),
                 ),
                 if (length != null)
@@ -443,7 +443,7 @@ class _FlareWindowCard extends StatelessWidget {
                             Text(
                               day != null ? 'Day $day' : 'Day —',
                               style: RituText.labelSm.copyWith(
-                                color: RituColors.onSurfaceVariant,
+                                color: context.ritu.onSurfaceVariant,
                                 fontFeatures: const [
                                   FontFeature.tabularFigures(),
                                 ],
@@ -452,7 +452,7 @@ class _FlareWindowCard extends StatelessWidget {
                             Text(
                               '$length',
                               style: RituText.labelSm.copyWith(
-                                color: RituColors.onSurfaceVariant,
+                                color: context.ritu.onSurfaceVariant,
                                 fontFeatures: const [
                                   FontFeature.tabularFigures(),
                                 ],
@@ -473,15 +473,15 @@ class _FlareWindowCard extends StatelessWidget {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                color: RituColors.primaryContainer,
+                color: context.ritu.primaryContainer,
                 borderRadius: BorderRadius.circular(RituRadii.md),
                 boxShadow: RituShadows.sm,
               ),
               alignment: Alignment.center,
-              child: const RituIcon(
+              child: RituIcon(
                 Symbols.show_chart,
                 size: 20,
-                color: RituColors.onPrimaryContainer,
+                color: context.ritu.onPrimaryContainer,
               ),
             ),
           ),
@@ -585,7 +585,7 @@ class CurveScreen extends StatelessWidget {
                             Text(
                               statusHint,
                               style: RituText.bodyMd.copyWith(
-                                color: RituColors.onSurfaceVariant,
+                                color: context.ritu.onSurfaceVariant,
                               ),
                             ),
                           ],
@@ -593,9 +593,9 @@ class CurveScreen extends StatelessWidget {
                       ),
                       RituPill(
                         label: todayDay != null ? 'Day $todayDay' : 'Day —',
-                        backgroundColor: RituColors.secondaryContainer
+                        backgroundColor: context.ritu.secondaryContainer
                             .withValues(alpha: 0.28),
-                        foregroundColor: RituColors.onSecondaryContainer,
+                        foregroundColor: context.ritu.onSecondaryContainer,
                         textStyle: RituText.labelSm.copyWith(
                           fontFeatures: const [FontFeature.tabularFigures()],
                         ),
@@ -606,23 +606,23 @@ class CurveScreen extends StatelessWidget {
                   if (points.isEmpty)
                     _CurveEmptyState(curve: curve)
                   else ...[
-                    const Wrap(
+                    Wrap(
                       spacing: 14,
                       runSpacing: 6,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         _ChartLegend(
-                          color: _skinPatternRedness,
+                          color: context.ritu.secondary,
                           label: 'Redness',
                           dot: true,
                         ),
                         _ChartLegend(
-                          color: _skinPatternShine,
+                          color: context.ritu.warning,
                           label: 'Shine',
                           dot: true,
                         ),
                         _ChartLegend(
-                          color: RituColors.auroraPetal,
+                          color: context.ritu.auroraPetal,
                           label: 'Flare window',
                           dot: false,
                         ),
@@ -641,6 +641,7 @@ class CurveScreen extends StatelessWidget {
                         width: double.infinity,
                         child: CustomPaint(
                           painter: _SkinPatternPainter(
+                            palette: context.ritu,
                             points: points,
                             cycleLength: cycleLength,
                             todayDay: todayDay,
@@ -659,7 +660,7 @@ class CurveScreen extends StatelessWidget {
               Text(
                 curve.status,
                 style: RituText.labelSm.copyWith(
-                  color: RituColors.onSurfaceVariant,
+                  color: context.ritu.onSurfaceVariant,
                 ),
               ),
             RituPillCta(
@@ -686,39 +687,41 @@ class _CurveEmptyState extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(RituSpacing.md),
       decoration: BoxDecoration(
-        color: RituColors.surface,
+        color: context.ritu.surface,
         borderRadius: BorderRadius.circular(RituRadii.md),
         border: Border.all(
-          color: RituColors.outlineVariant.withValues(alpha: 0.45),
+          color: context.ritu.outlineVariant.withValues(alpha: 0.45),
         ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: RituSpacing.sm,
         children: [
-          const Row(
+          Row(
             spacing: RituSpacing.sm,
             children: [
               RituIcon(
                 Symbols.show_chart,
                 size: 16,
-                color: RituColors.primaryContainer,
+                color: context.ritu.primaryContainer,
               ),
-              Text(
-                'Your pattern unlocks after two cycles',
-                style: RituText.titleMd,
+              Expanded(
+                child: Text(
+                  'Your pattern unlocks after two cycles',
+                  style: RituText.titleMd,
+                ),
               ),
             ],
           ),
           Text(
             'Each finished cycle needs at least 10 scored accepted scans, so Ritu never draws a curve from guesses.',
-            style: RituText.bodyMd.copyWith(color: RituColors.onSurfaceVariant),
+            style: RituText.bodyMd.copyWith(color: context.ritu.onSurfaceVariant),
           ),
           RituProgressBar(value: eligible / 2, height: 6),
           Text(
             '$eligible of 2 eligible cycles · ${curve.scoredScans} scored scans so far',
             style: RituText.labelSm.copyWith(
-              color: RituColors.onSurfaceVariant,
+              color: context.ritu.onSurfaceVariant,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
@@ -726,7 +729,7 @@ class _CurveEmptyState extends StatelessWidget {
             Text(
               'Cycle ${cycle.cycleIndex + 1} · ${cycle.scoredScans} scored scan${cycle.scoredScans == 1 ? '' : 's'}${cycle.finished ? '' : ' · in progress'}',
               style: RituText.labelSm.copyWith(
-                color: RituColors.onSurfaceVariant,
+                color: context.ritu.onSurfaceVariant,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
             ),
@@ -763,9 +766,6 @@ String _curveSemantics({
       'Shine highest around day $shineDay.$flare$today';
 }
 
-const _skinPatternRedness = RituColors.secondary;
-const _skinPatternShine = RituColors.warning;
-
 class _ChartLegend extends StatelessWidget {
   const _ChartLegend({
     required this.color,
@@ -794,9 +794,9 @@ class _ChartLegend extends StatelessWidget {
             width: 12,
             height: 8,
             decoration: BoxDecoration(
-              color: RituColors.auroraPetal.withValues(alpha: 0.35),
+              color: context.ritu.auroraPetal.withValues(alpha: 0.35),
               borderRadius: BorderRadius.circular(3),
-              border: Border.all(color: RituColors.auroraPetal),
+              border: Border.all(color: context.ritu.auroraPetal),
             ),
           ),
         Text(
@@ -805,7 +805,7 @@ class _ChartLegend extends StatelessWidget {
             fontSize: 11.5,
             height: 1.2,
             letterSpacing: 0,
-            color: RituColors.onSurfaceVariant,
+            color: context.ritu.onSurfaceVariant,
           ),
         ),
       ],
@@ -835,35 +835,35 @@ class _PatternPanel extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: RituColors.surface,
+        color: context.ritu.surface,
         borderRadius: BorderRadius.circular(RituRadii.md),
         border: Border.all(
-          color: RituColors.outlineVariant.withValues(alpha: 0.45),
+          color: context.ritu.outlineVariant.withValues(alpha: 0.45),
         ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 10,
         children: [
-          const Row(
+          Row(
             spacing: 6,
             children: [
               RituIcon(
                 Symbols.auto_awesome,
                 size: 15,
-                color: RituColors.primaryContainer,
+                color: context.ritu.primaryContainer,
               ),
               Text('Your pattern', style: RituText.labelLg),
             ],
           ),
           _PatternNote(
-            color: _skinPatternRedness,
+            color: context.ritu.secondary,
             label: 'Redness',
             text:
                 'highest around Day $rednessDay (mean z ${_signed(rednessPeak.meanRednessZ)}). Across ${points.length} sampled cycle days.',
           ),
           _PatternNote(
-            color: _skinPatternShine,
+            color: context.ritu.warning,
             label: 'Shine',
             text:
                 'highest around Day $shineDay (mean z ${_signed(shinePeak.meanShineZ)}).',
@@ -911,7 +911,7 @@ class _PatternNote extends StatelessWidget {
               ],
             ),
             style: RituText.bodyMd.copyWith(
-              color: RituColors.onSurfaceVariant,
+              color: context.ritu.onSurfaceVariant,
               height: 1.42,
             ),
           ),
@@ -923,6 +923,7 @@ class _PatternNote extends StatelessWidget {
 
 class _SkinPatternPainter extends CustomPainter {
   const _SkinPatternPainter({
+    required this.palette,
     required this.points,
     required this.cycleLength,
     required this.todayDay,
@@ -930,6 +931,7 @@ class _SkinPatternPainter extends CustomPainter {
     required this.flareEndDay,
   });
 
+  final RituPalette palette;
   final List<DayAggregate> points;
   final int cycleLength;
   final int? todayDay;
@@ -974,25 +976,25 @@ class _SkinPatternPainter extends CustomPainter {
       );
       canvas.drawRRect(
         flareRect,
-        Paint()..color = RituColors.auroraPetal.withValues(alpha: 0.16),
+        Paint()..color = palette.auroraPetal.withValues(alpha: 0.16),
       );
       canvas.drawRRect(
         flareRect,
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1
-          ..color = RituColors.secondaryContainer.withValues(alpha: 0.55),
+          ..color = palette.secondaryContainer.withValues(alpha: 0.55),
       );
     }
 
     final gridPaint = Paint()
-      ..color = RituColors.outlineVariant.withValues(alpha: 0.38)
+      ..color = palette.outlineVariant.withValues(alpha: 0.38)
       ..strokeWidth = 1;
     final ticks = <double>[(maxY * 0.8), 0, if (minY < -0.2) (minY * 0.8)];
     for (final tick in ticks) {
       final y = yFor(tick);
       canvas.drawLine(Offset(plot.left, y), Offset(plot.right, y), gridPaint);
-      final label = _label(tick == 0 ? '0' : _signed(tick), RituColors.outline);
+      final label = _label(tick == 0 ? '0' : _signed(tick), palette.outline);
       label.paint(
         canvas,
         Offset(plot.left - 7 - label.width, y - label.height / 2),
@@ -1007,7 +1009,7 @@ class _SkinPatternPainter extends CustomPainter {
       cycleLength,
     }.toList()..sort();
     for (final day in dayTicks) {
-      final label = _label('Day $day', RituColors.onSurfaceVariant);
+      final label = _label('Day $day', palette.onSurfaceVariant);
       final centerX = xFor(day.toDouble());
       var dx = centerX - label.width / 2;
       if (dx < 0) dx = 0;
@@ -1022,10 +1024,10 @@ class _SkinPatternPainter extends CustomPainter {
         Offset(todayX, plot.top),
         Offset(todayX, plot.bottom),
         Paint()
-          ..color = RituColors.secondary.withValues(alpha: 0.5)
+          ..color = palette.secondary.withValues(alpha: 0.5)
           ..strokeWidth = 1.2,
       );
-      final todayLabel = _label('Today', RituColors.secondary, bold: true);
+      final todayLabel = _label('Today', palette.secondary, bold: true);
       final pill = RRect.fromRectAndRadius(
         Rect.fromCenter(
           center: Offset(todayX.clamp(24, size.width - 24).toDouble(), 11),
@@ -1036,14 +1038,14 @@ class _SkinPatternPainter extends CustomPainter {
       );
       canvas.drawRRect(
         pill,
-        Paint()..color = RituColors.surfaceContainerLowest,
+        Paint()..color = palette.surfaceContainerLowest,
       );
       canvas.drawRRect(
         pill,
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1
-          ..color = RituColors.secondary.withValues(alpha: 0.3),
+          ..color = palette.secondary.withValues(alpha: 0.3),
       );
       todayLabel.paint(
         canvas,
@@ -1089,8 +1091,8 @@ class _SkinPatternPainter extends CustomPainter {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              RituColors.secondaryContainer.withValues(alpha: 0.24),
-              RituColors.secondaryContainer.withValues(alpha: 0),
+              palette.secondaryContainer.withValues(alpha: 0.24),
+              palette.secondaryContainer.withValues(alpha: 0),
             ],
           ).createShader(plot),
       );
@@ -1103,7 +1105,7 @@ class _SkinPatternPainter extends CustomPainter {
         ..strokeWidth = 2.1
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round
-        ..color = _skinPatternShine,
+        ..color = palette.warning,
     );
     canvas.drawPath(
       rednessPath,
@@ -1112,7 +1114,7 @@ class _SkinPatternPainter extends CustomPainter {
         ..strokeWidth = 2.6
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round
-        ..color = _skinPatternRedness,
+        ..color = palette.secondary,
     );
 
     for (var i = 0; i < shinePoints.length; i++) {
@@ -1120,7 +1122,7 @@ class _SkinPatternPainter extends CustomPainter {
       canvas.drawCircle(
         point,
         2.3,
-        Paint()..color = RituColors.surfaceContainerLowest,
+        Paint()..color = palette.surfaceContainerLowest,
       );
       canvas.drawCircle(
         point,
@@ -1128,7 +1130,7 @@ class _SkinPatternPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.4
-          ..color = _skinPatternShine,
+          ..color = palette.warning,
       );
     }
     for (var i = 0; i < rednessPoints.length; i++) {
@@ -1136,7 +1138,7 @@ class _SkinPatternPainter extends CustomPainter {
       canvas.drawCircle(
         point,
         2.8,
-        Paint()..color = RituColors.surfaceContainerLowest,
+        Paint()..color = palette.surfaceContainerLowest,
       );
       canvas.drawCircle(
         point,
@@ -1144,7 +1146,7 @@ class _SkinPatternPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.7
-          ..color = _skinPatternRedness,
+          ..color = palette.secondary,
       );
     }
   }
@@ -1212,7 +1214,8 @@ class _SkinPatternPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _SkinPatternPainter oldDelegate) {
-    return oldDelegate.points != points ||
+    return oldDelegate.palette != palette ||
+        oldDelegate.points != points ||
         oldDelegate.cycleLength != cycleLength ||
         oldDelegate.todayDay != todayDay ||
         oldDelegate.flareStartDay != flareStartDay ||
@@ -1255,14 +1258,14 @@ class ShelfScreen extends StatelessWidget {
                   onTap: () =>
                       Navigator.of(context).pushNamed(RituRoutes.addProduct),
                   semanticLabel: 'Add product',
-                  child: const RituPill(
+                  child: RituPill(
                     label: 'Add',
                     textStyle: RituText.labelLg,
-                    foregroundColor: RituColors.onSurface,
+                    foregroundColor: context.ritu.onSurface,
                     leading: RituIcon(
                       Symbols.add,
                       size: 15,
-                      color: RituColors.primaryContainer,
+                      color: context.ritu.primaryContainer,
                     ),
                   ),
                 ),
@@ -1274,7 +1277,7 @@ class ShelfScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: RituSpacing.md,
                 children: [
-                  const IconBadge(
+                  IconBadge(
                     icon: Symbols.shield,
                     size: 40,
                     iconSize: 16,
@@ -1294,7 +1297,7 @@ class ShelfScreen extends StatelessWidget {
                         Text(
                           'Wait 14 days between new actives to learn what works. High redness pauses actives first.',
                           style: RituText.bodyMd.copyWith(
-                            color: RituColors.onSurfaceVariant,
+                            color: context.ritu.onSurfaceVariant,
                           ),
                         ),
                       ],
@@ -1315,7 +1318,7 @@ class ShelfScreen extends StatelessWidget {
                       'Ritu only calls use, pause, or swap on products you add here.',
                       textAlign: TextAlign.center,
                       style: RituText.bodyMd.copyWith(
-                        color: RituColors.onSurfaceVariant,
+                        color: context.ritu.onSurfaceVariant,
                       ),
                     ),
                     SecondaryPillButton(
@@ -1357,7 +1360,7 @@ class ShelfScreen extends StatelessWidget {
                           ? 'Add a product and take a scan to see your plan.'
                           : 'Take a scan to get your first use, pause, or swap call.',
                       style: RituText.bodyMd.copyWith(
-                        color: RituColors.onSurfaceVariant,
+                        color: context.ritu.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -1458,15 +1461,14 @@ class _ShelfProductRow extends StatelessWidget {
   final int index;
   final VoidCallback onTap;
 
-  static const _palettes = [
-    (Color(0xB3FFDDB9), RituColors.tertiary),
-    (Color(0x73C4C0FF), RituColors.primary),
-    (Color(0x80FAB8CB), RituColors.secondary),
-  ];
-
   @override
   Widget build(BuildContext context) {
-    final palette = _palettes[index % _palettes.length];
+    final palettes = [
+      (Color(0xB3FFDDB9), RituColors.tertiary),
+      (Color(0x73C4C0FF), RituColors.primary),
+      (Color(0x80FAB8CB), RituColors.secondary),
+    ];
+    final palette = palettes[index % palettes.length];
     final initial = product.name.trim().isEmpty
         ? '?'
         : product.name.trim()[0].toUpperCase();
@@ -1477,20 +1479,20 @@ class _ShelfProductRow extends StatelessWidget {
     switch (action) {
       case 'pause':
         status = 'Paused';
-        background = RituColors.tertiaryContainer;
-        foreground = RituColors.onTertiaryContainer;
+        background = context.ritu.tertiaryContainer;
+        foreground = context.ritu.onTertiaryContainer;
       case 'swap':
         status = 'Swap out';
-        background = RituColors.secondaryContainer;
-        foreground = RituColors.onSecondaryContainer;
+        background = context.ritu.secondaryContainer;
+        foreground = context.ritu.onSecondaryContainer;
       case 'use':
         status = 'In use';
-        background = RituColors.success;
-        foreground = RituColors.onSuccess;
+        background = context.ritu.success;
+        foreground = context.ritu.onSuccess;
       default:
         status = 'Inactive';
-        background = RituColors.surfaceVariant;
-        foreground = RituColors.onSurfaceVariant;
+        background = context.ritu.surfaceVariant;
+        foreground = context.ritu.onSurfaceVariant;
     }
     final parts = <String>[
       productClassLabel(product.productClass),
@@ -1530,7 +1532,7 @@ class _ShelfProductRow extends StatelessWidget {
                         Text(
                           parts.join(' · '),
                           style: RituText.bodyMd.copyWith(
-                            color: RituColors.onSurfaceVariant,
+                            color: context.ritu.onSurfaceVariant,
                           ),
                         ),
                       ],
@@ -1579,7 +1581,7 @@ class _WhyCallCard extends StatelessWidget {
           Text('Why $verb ${call.productName}?', style: RituText.titleMd),
           Text(
             explanation,
-            style: RituText.bodyMd.copyWith(color: RituColors.onSurfaceVariant),
+            style: RituText.bodyMd.copyWith(color: context.ritu.onSurfaceVariant),
           ),
         ],
       ),

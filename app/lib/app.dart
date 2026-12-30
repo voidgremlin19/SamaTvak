@@ -23,6 +23,8 @@ class RituApp extends StatelessWidget {
         title: 'Ritu',
         debugShowCheckedModeBanner: false,
         theme: buildRituTheme(),
+        darkTheme: buildRituTheme(brightness: Brightness.dark),
+        themeMode: ThemeMode.system,
         initialRoute: RituRoutes.splash,
         onGenerateRoute: _onGenerateRoute,
       ),

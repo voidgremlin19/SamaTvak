@@ -17,7 +17,7 @@ class RituPlainIconButton extends StatelessWidget {
     this.onTap,
     this.iconSize = 16,
     this.size = 40,
-    this.color = RituColors.onSurfaceVariant,
+    this.color,
   });
 
   final IconData icon;
@@ -25,7 +25,7 @@ class RituPlainIconButton extends StatelessWidget {
   final VoidCallback? onTap;
   final double iconSize;
   final double size;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +70,7 @@ class RituPillCta extends StatelessWidget {
           vertical: RituSpacing.md,
         ),
         decoration: BoxDecoration(
-          color: RituColors.surfaceContainerLowest,
+          color: context.ritu.surfaceContainerLowest,
           borderRadius: BorderRadius.circular(RituRadii.full),
           boxShadow: RituShadows.sm,
         ),
@@ -79,7 +79,7 @@ class RituPillCta extends StatelessWidget {
           spacing: RituSpacing.sm,
           children: [
             Text(label, style: RituText.labelLg),
-            RituIcon(icon, size: 16, color: RituColors.primaryContainer),
+            RituIcon(icon, size: 16, color: context.ritu.primaryContainer),
           ],
         ),
       ),
@@ -92,10 +92,10 @@ class RituDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SizedBox(
+    return SizedBox(
       width: double.infinity,
       height: 1,
-      child: ColoredBox(color: RituColors.surfaceVariant),
+      child: ColoredBox(color: context.ritu.surfaceVariant),
     );
   }
 }
@@ -149,7 +149,7 @@ class RituDataGate extends StatelessWidget {
     return RituScaffold(
       aurora: aurora,
       tab: tab,
-      center: const Column(
+      center: Column(
         mainAxisSize: MainAxisSize.min,
         spacing: RituSpacing.md,
         children: [
@@ -158,7 +158,7 @@ class RituDataGate extends StatelessWidget {
             height: 28,
             child: CircularProgressIndicator(
               strokeWidth: 2.5,
-              color: RituColors.primaryContainer,
+              color: context.ritu.primaryContainer,
             ),
           ),
           Text('Loading your rhythm', style: RituText.bodyMd),
@@ -171,15 +171,21 @@ class RituDataGate extends StatelessWidget {
 
 void showRituSnack(BuildContext context, String message) {
   final messenger = ScaffoldMessenger.of(context);
+  final dark = Theme.of(context).brightness == Brightness.dark;
+  final palette = context.ritu;
   messenger.hideCurrentSnackBar();
   messenger.showSnackBar(
     SnackBar(
       content: Text(
         message,
-        style: RituText.bodyMd.copyWith(color: RituColors.onPrimary),
+        style: RituText.bodyMd.copyWith(
+          color: dark ? palette.onSurface : palette.surface,
+        ),
       ),
       behavior: SnackBarBehavior.floating,
-      backgroundColor: RituColors.onSurface,
+      backgroundColor: dark
+          ? palette.surfaceContainerHigh
+          : palette.onSurface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(RituRadii.md),
       ),

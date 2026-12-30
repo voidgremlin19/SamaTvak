@@ -75,7 +75,7 @@ class _SplashScreenState extends State<SplashScreen> {
             Text(
               'your skin, on cycle',
               style: RituText.bodyLg.copyWith(
-                color: RituColors.onSurfaceVariant,
+                color: context.ritu.onSurfaceVariant,
               ),
             ),
           ],
@@ -90,7 +90,7 @@ class _SplashScreenState extends State<SplashScreen> {
             Text(
               'Syncing your ritual',
               style: RituText.labelSm.copyWith(
-                color: RituColors.onSurfaceVariant,
+                color: context.ritu.onSurfaceVariant,
               ),
             ),
           ],
@@ -103,12 +103,12 @@ class _SplashScreenState extends State<SplashScreen> {
             child: Center(
               child: RituPill(
                 label: 'On-device scan analysis',
-                leading: const RituIcon(
+                leading: RituIcon(
                   Symbols.spa,
                   size: 13,
-                  color: RituColors.primaryContainer,
+                  color: context.ritu.primaryContainer,
                 ),
-                foregroundColor: RituColors.onSurfaceVariant,
+                foregroundColor: context.ritu.onSurfaceVariant,
               ),
             ),
           ),
@@ -195,8 +195,8 @@ class _StepDashes extends StatelessWidget {
               height: 6,
               decoration: BoxDecoration(
                 color: i == activeIndex
-                    ? RituColors.primaryContainer
-                    : RituColors.outlineVariant,
+                    ? context.ritu.primaryContainer
+                    : context.ritu.outlineVariant,
                 borderRadius: BorderRadius.circular(RituRadii.full),
               ),
             ),
@@ -321,7 +321,7 @@ class _WelcomePage extends StatelessWidget {
                     subtitle,
                     textAlign: TextAlign.center,
                     style: RituText.bodyLg.copyWith(
-                      color: RituColors.onSurfaceVariant,
+                      color: context.ritu.onSurfaceVariant,
                     ),
                   ),
                 ),
@@ -386,7 +386,7 @@ class AnchorIntroScreen extends StatelessWidget {
                     Text(
                       'Before your first scan, Ritu records\nyour baseline in good, natural light.',
                       style: RituText.bodyMd.copyWith(
-                        color: RituColors.onSurfaceVariant,
+                        color: context.ritu.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -401,7 +401,7 @@ class AnchorIntroScreen extends StatelessWidget {
           ),
           Column(
             spacing: RituSpacing.sm,
-            children: const [
+            children: [
               _AnchorStep(
                 number: 1,
                 text: 'Stand facing a window, morning light',
@@ -425,10 +425,10 @@ class AnchorIntroScreen extends StatelessWidget {
           RituCard(
             child: Row(
               children: [
-                const IconBadge(
+                IconBadge(
                   icon: Symbols.lock,
-                  backgroundColor: RituColors.surfaceVariant,
-                  iconColor: RituColors.success,
+                  backgroundColor: context.ritu.surfaceVariant,
+                  iconColor: context.ritu.success,
                 ),
                 const SizedBox(width: RituSpacing.md),
                 Expanded(
@@ -443,7 +443,7 @@ class AnchorIntroScreen extends StatelessWidget {
                       Text(
                         'The anchor photo is discarded. Its numeric colour readings are saved to compare future scans.',
                         style: RituText.bodyMd.copyWith(
-                          color: RituColors.onSurfaceVariant,
+                          color: context.ritu.onSurfaceVariant,
                         ),
                       ),
                     ],
@@ -473,12 +473,12 @@ class AnchorIntroScreen extends StatelessWidget {
             ),
             RituPill(
               label: 'One-time setup',
-              leading: const RituIcon(
+              leading: RituIcon(
                 Symbols.auto_awesome,
                 size: 13,
-                color: RituColors.primaryContainer,
+                color: context.ritu.primaryContainer,
               ),
-              foregroundColor: RituColors.onSurfaceVariant,
+              foregroundColor: context.ritu.onSurfaceVariant,
             ),
           ],
         ),
@@ -597,7 +597,7 @@ class _CycleOnboardingScreenState extends State<CycleOnboardingScreen> {
               Text(
                 'This helps Ritu time your gentle flare alerts.',
                 style: RituText.bodyMd.copyWith(
-                  color: RituColors.onSurfaceVariant,
+                  color: context.ritu.onSurfaceVariant,
                 ),
               ),
             ],
@@ -660,7 +660,7 @@ class _CycleOnboardingScreenState extends State<CycleOnboardingScreen> {
                       Text(
                         'Ritu switches to scan-only mode.',
                         style: RituText.bodyMd.copyWith(
-                          color: RituColors.onSurfaceVariant,
+                          color: context.ritu.onSurfaceVariant,
                         ),
                       ),
                     ],
@@ -693,7 +693,7 @@ class _CycleOnboardingScreenState extends State<CycleOnboardingScreen> {
             ),
             RituPill(
               label: 'Step 2 of 3',
-              foregroundColor: RituColors.onSurfaceVariant,
+              foregroundColor: context.ritu.onSurfaceVariant,
             ),
           ],
         ),
@@ -791,7 +791,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     ? 'Welcome back. Sign in to your private Ritu account.'
                     : 'Create your private account. Photos stay on your phone; only numeric readings sync.',
                 style: RituText.bodyLg.copyWith(
-                  color: RituColors.onSurfaceVariant,
+                  color: context.ritu.onSurfaceVariant,
                 ),
               ),
             ],
@@ -806,7 +806,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   Text(
                     'Name (optional)',
                     style: RituText.labelSm.copyWith(
-                      color: RituColors.onSurfaceVariant,
+                      color: context.ritu.onSurfaceVariant,
                     ),
                   ),
                   RituInputField(
@@ -820,7 +820,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 Text(
                   'Email',
                   style: RituText.labelSm.copyWith(
-                    color: RituColors.onSurfaceVariant,
+                    color: context.ritu.onSurfaceVariant,
                   ),
                 ),
                 RituInputField(
@@ -834,7 +834,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 Text(
                   'Password',
                   style: RituText.labelSm.copyWith(
-                    color: RituColors.onSurfaceVariant,
+                    color: context.ritu.onSurfaceVariant,
                   ),
                 ),
                 RituInputField(
@@ -849,7 +849,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 if (_error != null)
                   Text(
                     _error!,
-                    style: RituText.bodyMd.copyWith(color: RituColors.error),
+                    style: RituText.bodyMd.copyWith(color: context.ritu.error),
                   ),
                 Pressable(
                   onTap: _busy
@@ -866,7 +866,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         ? 'New here? Create an account'
                         : 'Already have an account? Sign in',
                     style: RituText.labelSm.copyWith(
-                      color: RituColors.primary,
+                      color: context.ritu.primary,
                       decoration: TextDecoration.underline,
                     ),
                   ),
@@ -877,17 +877,17 @@ class _SignupScreenState extends State<SignupScreen> {
           RituCard(
             child: Row(
               children: [
-                const IconBadge(
+                IconBadge(
                   icon: Symbols.lock,
-                  backgroundColor: RituColors.surfaceVariant,
-                  iconColor: RituColors.success,
+                  backgroundColor: context.ritu.surfaceVariant,
+                  iconColor: context.ritu.success,
                 ),
                 const SizedBox(width: RituSpacing.md),
                 Expanded(
                   child: Text(
                     'Photos never leave your phone. Numeric scan readings and your account sync securely to Ritu.',
                     style: RituText.bodyMd.copyWith(
-                      color: RituColors.onSurfaceVariant,
+                      color: context.ritu.onSurfaceVariant,
                     ),
                   ),
                 ),
@@ -910,7 +910,7 @@ class _SignupScreenState extends State<SignupScreen> {
             'Your scan history stays tied to your account until you delete it.',
             textAlign: TextAlign.center,
             style: RituText.labelSm.copyWith(
-              color: RituColors.onSurfaceVariant,
+              color: context.ritu.onSurfaceVariant,
             ),
           ),
         ],
@@ -982,10 +982,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 320),
                   child: Text(
-                    'Ritu can flag your usual flare window two days early. Reminders appear in the app; device push is not enabled in this build.',
+                    'Ritu can flag your usual flare window two days early. Reminders arrive as a daily notification on this phone at 9:00.',
                     textAlign: TextAlign.center,
                     style: RituText.bodyLg.copyWith(
-                      color: RituColors.onSurfaceVariant,
+                      color: context.ritu.onSurfaceVariant,
                     ),
                   ),
                 ),
@@ -998,7 +998,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const IconBadge(
+                IconBadge(
                   icon: Symbols.spa,
                   backgroundColor: Color(0x80FAB8CB),
                   iconColor: RituColors.secondary,
@@ -1016,7 +1016,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       Text(
                         'Shown on Today once two cycles are learned',
                         style: RituText.labelSm.copyWith(
-                          color: RituColors.onSurfaceVariant,
+                          color: context.ritu.onSurfaceVariant,
                           fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
@@ -1040,7 +1040,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             'You can change this anytime in Settings.',
             textAlign: TextAlign.center,
             style: RituText.labelSm.copyWith(
-              color: RituColors.onSurfaceVariant,
+              color: context.ritu.onSurfaceVariant,
             ),
           ),
         ],
@@ -1083,7 +1083,7 @@ class _BellOrbit extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: RituColors.outlineVariant.withValues(alpha: 0.5),
+                    color: context.ritu.outlineVariant.withValues(alpha: 0.5),
                   ),
                 ),
               ),
@@ -1098,7 +1098,7 @@ class _BellOrbit extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: RituColors.outlineVariant.withValues(alpha: 0.6),
+                      color: context.ritu.outlineVariant.withValues(alpha: 0.6),
                     ),
                   ),
                 ),
@@ -1110,16 +1110,16 @@ class _BellOrbit extends StatelessWidget {
             child: Container(
               width: 112,
               height: 112,
-              decoration: const BoxDecoration(
-                color: RituColors.surfaceContainerLowest,
+              decoration: BoxDecoration(
+                color: context.ritu.surfaceContainerLowest,
                 shape: BoxShape.circle,
                 boxShadow: RituShadows.md,
               ),
               alignment: Alignment.center,
-              child: const RituIcon(
+              child: RituIcon(
                 Symbols.notifications_active,
                 size: 30,
-                color: RituColors.primaryContainer,
+                color: context.ritu.primaryContainer,
                 fill: 1,
               ),
             ),

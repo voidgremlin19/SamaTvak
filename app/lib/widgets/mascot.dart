@@ -72,13 +72,13 @@ class MascotCircle extends StatelessWidget {
     super.key,
     required this.asset,
     required this.size,
-    this.backgroundColor = RituColors.surfaceContainerLowest,
+    this.backgroundColor,
     this.shadow = RituShadows.md,
   });
 
   final String asset;
   final double size;
-  final Color backgroundColor;
+  final Color? backgroundColor;
   final List<BoxShadow> shadow;
 
   @override
@@ -87,7 +87,7 @@ class MascotCircle extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: backgroundColor,
+        color: backgroundColor ?? context.ritu.surfaceContainerLowest,
         shape: BoxShape.circle,
         boxShadow: shadow,
       ),
@@ -122,7 +122,7 @@ class MascotMedallion extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          color: RituColors.surfaceContainerLowest,
+          color: context.ritu.surfaceContainerLowest,
           borderRadius: BorderRadius.circular(radius),
           boxShadow: shadow,
         ),
@@ -180,7 +180,7 @@ class OrbitStage extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: RituColors.outlineVariant.withValues(alpha: 0.5),
+                    color: context.ritu.outlineVariant.withValues(alpha: 0.5),
                   ),
                 ),
               ),
@@ -195,7 +195,7 @@ class OrbitStage extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: RituColors.outlineVariant.withValues(alpha: 0.6),
+                      color: context.ritu.outlineVariant.withValues(alpha: 0.6),
                     ),
                   ),
                 ),
@@ -204,7 +204,7 @@ class OrbitStage extends StatelessWidget {
           ),
           if (arrangement == OrbitArrangement.splash)
             Positioned.fill(child: _SplashArc(size: size)),
-          ..._dotsFor(arrangement, size),
+          ..._dotsFor(context, arrangement, size),
           FloatingWidget(
             amplitude: 7,
             child: MascotCircle(asset: asset, size: medallionSize),
@@ -220,13 +220,13 @@ class OrbitStage extends StatelessWidget {
                   leading: Container(
                     width: 8,
                     height: 8,
-                    decoration: const BoxDecoration(
-                      color: RituColors.secondaryContainer,
+                    decoration: BoxDecoration(
+                      color: context.ritu.secondaryContainer,
                       shape: BoxShape.circle,
                     ),
                   ),
                   textStyle: RituText.labelSm.copyWith(
-                    color: RituColors.onSurface,
+                    color: context.ritu.onSurface,
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
@@ -238,7 +238,11 @@ class OrbitStage extends StatelessWidget {
   }
 }
 
-List<Widget> _dotsFor(OrbitArrangement arrangement, double size) {
+List<Widget> _dotsFor(
+  BuildContext context,
+  OrbitArrangement arrangement,
+  double size,
+) {
   final scale = size / 256;
   Widget dot({
     double? left,
@@ -246,7 +250,7 @@ List<Widget> _dotsFor(OrbitArrangement arrangement, double size) {
     double? top,
     double? bottom,
     double d = 10,
-    Color color = RituColors.auroraBlush,
+    Color? color,
   }) {
     return Positioned(
       left: left == null ? null : left * scale,
@@ -256,7 +260,10 @@ List<Widget> _dotsFor(OrbitArrangement arrangement, double size) {
       child: Container(
         width: d * scale,
         height: d * scale,
-        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        decoration: BoxDecoration(
+          color: color ?? context.ritu.auroraBlush,
+          shape: BoxShape.circle,
+        ),
       ),
     );
   }
@@ -264,17 +271,17 @@ List<Widget> _dotsFor(OrbitArrangement arrangement, double size) {
   return switch (arrangement) {
     OrbitArrangement.splash => const [],
     OrbitArrangement.rhythm => [
-      dot(left: 123, top: 12, color: RituColors.auroraBlush),
-      dot(right: 20, bottom: 24, color: RituColors.primaryContainer),
-      dot(left: 16, top: 85, d: 8, color: RituColors.auroraButter),
+      dot(left: 123, top: 12, color: context.ritu.auroraBlush),
+      dot(right: 20, bottom: 24, color: context.ritu.primaryContainer),
+      dot(left: 16, top: 85, d: 8, color: context.ritu.auroraButter),
     ],
     OrbitArrangement.private => [
-      dot(right: 32, top: 16, color: RituColors.success),
-      dot(left: 24, bottom: 20, color: RituColors.primaryContainer),
+      dot(right: 32, top: 16, color: context.ritu.success),
+      dot(left: 24, bottom: 20, color: context.ritu.primaryContainer),
     ],
     OrbitArrangement.headsUp => [
-      dot(left: 40, top: 12, color: RituColors.auroraBlush),
-      dot(right: 32, bottom: 24, color: RituColors.primaryContainer),
+      dot(left: 40, top: 12, color: context.ritu.auroraBlush),
+      dot(right: 32, bottom: 24, color: context.ritu.primaryContainer),
     ],
   };
 }
@@ -323,7 +330,10 @@ class _SplashArcState extends State<_SplashArc>
       animation: _controller,
       builder: (context, _) {
         return CustomPaint(
-          painter: _SplashArcPainter(angle: _controller.value * 2 * math.pi),
+          painter: _SplashArcPainter(
+            angle: _controller.value * 2 * math.pi,
+            palette: context.ritu,
+          ),
           size: Size.square(widget.size),
         );
       },
@@ -332,9 +342,10 @@ class _SplashArcState extends State<_SplashArc>
 }
 
 class _SplashArcPainter extends CustomPainter {
-  const _SplashArcPainter({required this.angle});
+  const _SplashArcPainter({required this.angle, required this.palette});
 
   final double angle;
+  final RituPalette palette;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -346,21 +357,21 @@ class _SplashArcPainter extends CustomPainter {
     canvas.translate(-120, -120);
 
     final arcPaint = Paint()
-      ..color = RituColors.primaryContainer
+      ..color = palette.primaryContainer
       ..style = PaintingStyle.stroke
       ..strokeWidth = 5
       ..strokeCap = StrokeCap.round;
     final rect = Rect.fromCircle(center: const Offset(120, 120), radius: 102);
     canvas.drawArc(rect, 0, 140 / 641 * 2 * math.pi, false, arcPaint);
 
-    final dotPaint = Paint()..color = RituColors.auroraBlush;
+    final dotPaint = Paint()..color = palette.auroraBlush;
     canvas.drawCircle(const Offset(120, 18), 6, dotPaint);
     canvas.restore();
   }
 
   @override
   bool shouldRepaint(covariant _SplashArcPainter oldDelegate) {
-    return oldDelegate.angle != angle;
+    return oldDelegate.angle != angle || oldDelegate.palette != palette;
   }
 }
 
@@ -387,14 +398,14 @@ class CycleOrbitStage extends StatelessWidget {
         children: [
           CustomPaint(
             size: Size.square(ringSize),
-            painter: const _CycleRingPainter(),
+            painter: _CycleRingPainter(palette: context.ritu),
           ),
           FloatingWidget(
             amplitude: 5,
             child: MascotCircle(
               asset: asset,
               size: medallionSize,
-              backgroundColor: RituColors.surfaceContainerLow,
+              backgroundColor: context.ritu.surfaceContainerLow,
               shadow: const [],
             ),
           ),
@@ -405,7 +416,9 @@ class CycleOrbitStage extends StatelessWidget {
 }
 
 class _CycleRingPainter extends CustomPainter {
-  const _CycleRingPainter();
+  const _CycleRingPainter({required this.palette});
+
+  final RituPalette palette;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -413,17 +426,18 @@ class _CycleRingPainter extends CustomPainter {
     canvas.save();
     canvas.scale(scale);
     final ringPaint = Paint()
-      ..color = RituColors.outlineVariant
+      ..color = palette.outlineVariant
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
     canvas.drawCircle(const Offset(90, 90), 82, ringPaint);
-    final dotPaint = Paint()..color = RituColors.primaryContainer;
+    final dotPaint = Paint()..color = palette.primaryContainer;
     canvas.drawCircle(const Offset(90, 8), 3.5, dotPaint);
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(covariant _CycleRingPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _CycleRingPainter oldDelegate) =>
+      oldDelegate.palette != palette;
 }
 
 class MascotAvatar extends StatelessWidget {
@@ -443,7 +457,7 @@ class MascotAvatar extends StatelessWidget {
     return MascotCircle(
       asset: asset,
       size: size,
-      backgroundColor: RituColors.surfaceContainerLowest,
+      backgroundColor: context.ritu.surfaceContainerLowest,
       shadow: shadow,
     );
   }

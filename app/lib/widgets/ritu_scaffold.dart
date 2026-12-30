@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -101,13 +102,24 @@ class RituScaffold extends StatelessWidget {
       );
     }
 
-    return Scaffold(
-      backgroundColor: RituColors.surface,
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
+        statusBarBrightness: dark ? Brightness.dark : Brightness.light,
+        systemNavigationBarColor: context.ritu.surfaceContainerLowest,
+        systemNavigationBarIconBrightness: dark
+            ? Brightness.light
+            : Brightness.dark,
+      ),
+      child: Scaffold(
+      backgroundColor: context.ritu.surface,
       body: LayoutBuilder(
         builder: (context, constraints) {
           final width = math.min(constraints.maxWidth, 448.0);
           return ColoredBox(
-            color: RituColors.surfaceContainer,
+            color: context.ritu.surfaceContainer,
             child: Align(
               alignment: Alignment.topCenter,
               child: SizedBox(
@@ -117,7 +129,7 @@ class RituScaffold extends StatelessWidget {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      const ColoredBox(color: RituColors.surface),
+                      ColoredBox(color: context.ritu.surface),
                       AuroraBackground(scene: aurora),
                       Positioned.fill(
                         child: SafeArea(
@@ -140,6 +152,7 @@ class RituScaffold extends StatelessWidget {
             ),
           );
         },
+      ),
       ),
     );
   }
@@ -173,9 +186,9 @@ class AppBottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: const BoxDecoration(
-        color: RituColors.surfaceContainerLowest,
-        border: Border(top: BorderSide(color: RituColors.surfaceVariant)),
+      decoration: BoxDecoration(
+        color: context.ritu.surfaceContainerLowest,
+        border: Border(top: BorderSide(color: context.ritu.surfaceVariant)),
       ),
       child: SafeArea(
         top: false,
@@ -264,7 +277,7 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = active ? RituColors.primary : RituColors.onSurfaceVariant;
+    final color = active ? context.ritu.primary : context.ritu.onSurfaceVariant;
     return Pressable(
       onTap: onTap,
       semanticLabel: label,
@@ -299,19 +312,19 @@ class _CameraButton extends StatelessWidget {
           width: 56,
           height: 56,
           decoration: BoxDecoration(
-            color: RituColors.primaryContainer,
+            color: context.ritu.primaryContainer,
             shape: BoxShape.circle,
             border: Border.all(
-              color: RituColors.surfaceContainerLowest,
+              color: context.ritu.surfaceContainerLowest,
               width: 4,
             ),
             boxShadow: RituShadows.md,
           ),
           alignment: Alignment.center,
-          child: const RituIcon(
+          child: RituIcon(
             Symbols.photo_camera,
             size: 20,
-            color: RituColors.onPrimaryContainer,
+            color: context.ritu.onPrimaryContainer,
           ),
         ),
       ),

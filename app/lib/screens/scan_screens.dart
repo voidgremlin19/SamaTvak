@@ -151,7 +151,7 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
                   'The photo is analysed on this device and discarded. Only numeric readings are uploaded.',
                   textAlign: TextAlign.center,
                   style: RituText.bodyMd.copyWith(
-                    color: RituColors.onSurfaceVariant,
+                    color: context.ritu.onSurfaceVariant,
                   ),
                 ),
                 Column(
@@ -182,12 +182,12 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
             child: Row(
               spacing: RituSpacing.md,
               children: [
-                const IconBadge(
+                IconBadge(
                   icon: Symbols.brush,
                   size: 36,
                   iconSize: 15,
-                  backgroundColor: RituColors.surfaceContainerLow,
-                  iconColor: RituColors.onSurfaceVariant,
+                  backgroundColor: context.ritu.surfaceContainerLow,
+                  iconColor: context.ritu.onSurfaceVariant,
                 ),
                 Expanded(
                   child: Text(
@@ -207,11 +207,11 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
           ),
           if (_error != null)
             RituCard(
-              color: RituColors.error.withValues(alpha: 0.08),
+              color: context.ritu.error.withValues(alpha: 0.08),
               shadow: const [],
               child: Text(
                 _error!,
-                style: RituText.bodyMd.copyWith(color: RituColors.error),
+                style: RituText.bodyMd.copyWith(color: context.ritu.error),
               ),
             ),
         ],
@@ -227,9 +227,9 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
                 Pressable(
                   onTap: _busy ? null : _captureGallery,
                   semanticLabel: 'Choose photo from gallery',
-                  child: const RituPill(
+                  child: RituPill(
                     label: 'Gallery',
-                    foregroundColor: RituColors.onSurfaceVariant,
+                    foregroundColor: context.ritu.onSurfaceVariant,
                   ),
                 ),
                 Semantics(
@@ -243,28 +243,28 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
                         width: 64,
                         height: 64,
                         decoration: BoxDecoration(
-                          color: RituColors.primaryContainer,
+                          color: context.ritu.primaryContainer,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: RituColors.surfaceContainerLowest,
+                            color: context.ritu.surfaceContainerLowest,
                             width: 4,
                           ),
                           boxShadow: RituShadows.md,
                         ),
                         alignment: Alignment.center,
                         child: _busy
-                            ? const SizedBox(
+                            ? SizedBox(
                                 width: 22,
                                 height: 22,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2.5,
-                                  color: RituColors.onPrimaryContainer,
+                                  color: context.ritu.onPrimaryContainer,
                                 ),
                               )
-                            : const RituIcon(
+                            : RituIcon(
                                 Symbols.photo_camera,
                                 size: 20,
-                                color: RituColors.onPrimaryContainer,
+                                color: context.ritu.onPrimaryContainer,
                               ),
                       ),
                     ),
@@ -278,9 +278,9 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
                           'Use the same natural light each time. Photos stay on-device and are discarded after numeric analysis.',
                         ),
                   semanticLabel: 'Scan help',
-                  child: const RituPill(
+                  child: RituPill(
                     label: 'Help',
-                    foregroundColor: RituColors.onSurfaceVariant,
+                    foregroundColor: context.ritu.onSurfaceVariant,
                   ),
                 ),
               ],
@@ -289,7 +289,7 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
               _busy ? 'Analysing on-device…' : 'Raw image stays on this device',
               textAlign: TextAlign.center,
               style: RituText.labelSm.copyWith(
-                color: RituColors.onSurfaceVariant,
+                color: context.ritu.onSurfaceVariant,
               ),
             ),
           ],
@@ -306,15 +306,15 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
             ),
             RituPill(
               label: cycleLabel,
-              foregroundColor: RituColors.onSurface,
+              foregroundColor: context.ritu.onSurface,
               textStyle: RituText.labelSm.copyWith(
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
               leading: Container(
                 width: 8,
                 height: 8,
-                decoration: const BoxDecoration(
-                  color: RituColors.primaryContainer,
+                decoration: BoxDecoration(
+                  color: context.ritu.primaryContainer,
                   shape: BoxShape.circle,
                 ),
               ),
@@ -322,8 +322,8 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
             RituPill(
               label: confidence,
               shadow: false,
-              backgroundColor: RituColors.tertiaryContainer,
-              foregroundColor: RituColors.onTertiaryContainer,
+              backgroundColor: context.ritu.tertiaryContainer,
+              foregroundColor: context.ritu.onTertiaryContainer,
               padding: const EdgeInsets.symmetric(
                 horizontal: RituSpacing.md,
                 vertical: RituSpacing.xs,
@@ -625,27 +625,27 @@ class _CameraCaptureScreenState extends State<CameraCaptureScreen> {
                                   ),
                                   alignment: Alignment.center,
                                   child: _capturing
-                                      ? const SizedBox(
+                                      ? SizedBox(
                                           width: 28,
                                           height: 28,
                                           child: CircularProgressIndicator(
                                             strokeWidth: 3,
-                                            color: RituColors.primary,
+                                            color: context.ritu.primary,
                                           ),
                                         )
                                       : Container(
                                           width: 54,
                                           height: 54,
-                                          decoration: const BoxDecoration(
-                                            color: RituColors.primaryContainer,
+                                          decoration: BoxDecoration(
+                                            color: context.ritu.primaryContainer,
                                             shape: BoxShape.circle,
                                           ),
                                           alignment: Alignment.center,
-                                          child: const RituIcon(
+                                          child: RituIcon(
                                             Symbols.photo_camera,
                                             size: 24,
                                             color:
-                                                RituColors.onPrimaryContainer,
+                                                context.ritu.onPrimaryContainer,
                                           ),
                                         ),
                                 ),
@@ -817,17 +817,17 @@ class _TipTile extends StatelessWidget {
         vertical: RituSpacing.xs,
       ),
       decoration: BoxDecoration(
-        color: RituColors.surfaceContainerLow,
+        color: context.ritu.surfaceContainerLow,
         borderRadius: BorderRadius.circular(RituRadii.lg),
       ),
       child: Row(
         spacing: RituSpacing.sm,
         children: [
-          RituIcon(icon, size: 14, color: RituColors.primary),
+          RituIcon(icon, size: 14, color: context.ritu.primary),
           Expanded(
             child: Text(
               label,
-              style: RituText.labelSm.copyWith(color: RituColors.onSurface),
+              style: RituText.labelSm.copyWith(color: context.ritu.onSurface),
             ),
           ),
         ],
@@ -901,15 +901,15 @@ class _FaceGuideOval extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: RituColors.surfaceContainerLow,
+        color: context.ritu.surfaceContainerLow,
         borderRadius: BorderRadius.circular(112),
-        border: Border.all(color: RituColors.primaryContainer, width: 2),
+        border: Border.all(color: context.ritu.primaryContainer, width: 2),
       ),
       clipBehavior: Clip.antiAlias,
       child: Stack(
         fit: StackFit.expand,
         children: [
-          ColoredBox(color: RituColors.auroraLavender.withValues(alpha: 0.2)),
+          ColoredBox(color: context.ritu.auroraLavender.withValues(alpha: 0.2)),
           Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -918,10 +918,10 @@ class _FaceGuideOval extends StatelessWidget {
                 DashedOval(
                   width: 112,
                   height: 48,
-                  color: RituColors.primaryContainer.withValues(alpha: 0.8),
+                  color: context.ritu.primaryContainer.withValues(alpha: 0.8),
                   child: Text(
                     'T-zone',
-                    style: RituText.labelSm.copyWith(color: RituColors.primary),
+                    style: RituText.labelSm.copyWith(color: context.ritu.primary),
                   ),
                 ),
                 Row(
@@ -931,22 +931,22 @@ class _FaceGuideOval extends StatelessWidget {
                     DashedOval(
                       width: 64,
                       height: 80,
-                      color: RituColors.secondaryContainer,
+                      color: context.ritu.secondaryContainer,
                       child: Text(
                         'L',
                         style: RituText.labelSm.copyWith(
-                          color: RituColors.secondary,
+                          color: context.ritu.secondary,
                         ),
                       ),
                     ),
                     DashedOval(
                       width: 64,
                       height: 80,
-                      color: RituColors.secondaryContainer,
+                      color: context.ritu.secondaryContainer,
                       child: Text(
                         'R',
                         style: RituText.labelSm.copyWith(
-                          color: RituColors.secondary,
+                          color: context.ritu.secondary,
                         ),
                       ),
                     ),
@@ -1093,13 +1093,13 @@ class ScanResultScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: RituSpacing.sm,
               children: [
-                const RituPill(
+                RituPill(
                   label: 'Scan saved · Numbers only',
-                  foregroundColor: RituColors.onSurfaceVariant,
+                  foregroundColor: context.ritu.onSurfaceVariant,
                   leading: RituIcon(
                     Symbols.check_circle,
                     size: 13,
-                    color: RituColors.success,
+                    color: context.ritu.success,
                     fill: 1,
                   ),
                 ),
@@ -1112,7 +1112,7 @@ class ScanResultScreen extends StatelessWidget {
                 Text(
                   'The photo stayed on your device and was discarded.',
                   style: RituText.bodyMd.copyWith(
-                    color: RituColors.onSurfaceVariant,
+                    color: context.ritu.onSurfaceVariant,
                   ),
                 ),
               ],
@@ -1128,7 +1128,7 @@ class ScanResultScreen extends StatelessWidget {
                       'Heat = today vs your rolling baseline',
                       textAlign: TextAlign.center,
                       style: RituText.bodyMd.copyWith(
-                        color: RituColors.onSurfaceVariant,
+                        color: context.ritu.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -1147,6 +1147,7 @@ class ScanResultScreen extends StatelessWidget {
                     ])
                       if (record.scores.rednessZByZone[entry.$1] != null)
                         _zoneFromZ(
+                          context,
                           entry.$2,
                           record.scores.rednessZByZone[entry.$1]!,
                         )
@@ -1154,9 +1155,9 @@ class ScanResultScreen extends StatelessWidget {
                         _ZoneReading(
                           label: entry.$2,
                           value: 'No z-score',
-                          valueColor: RituColors.onSurfaceVariant,
+                          valueColor: context.ritu.onSurfaceVariant,
                           progress: 0,
-                          progressColor: RituColors.surfaceVariant,
+                          progressColor: context.ritu.surfaceVariant,
                         ),
                   ],
                 ),
@@ -1178,14 +1179,14 @@ class ScanResultScreen extends StatelessWidget {
                           label: entry.$2,
                           value:
                               'redness a* ${record.zones[entry.$1]!.rednessAStarMean.toStringAsFixed(1)} · shine ${(record.zones[entry.$1]!.shineFraction * 100).round()}%',
-                          valueColor: RituColors.onSurfaceVariant,
+                          valueColor: context.ritu.onSurfaceVariant,
                           progress: record.zones[entry.$1]!.shineFraction,
-                          progressColor: RituColors.primaryContainer,
+                          progressColor: context.ritu.primaryContainer,
                         ),
                     Text(
                       'Scores unlock after 7 accepted scans. This accepted scan is saved and counts toward your baseline.',
                       style: RituText.bodyMd.copyWith(
-                        color: RituColors.onSurfaceVariant,
+                        color: context.ritu.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -1197,7 +1198,7 @@ class ScanResultScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: RituSpacing.md,
                 children: [
-                  const IconBadge(
+                  IconBadge(
                     icon: Symbols.spa,
                     size: 40,
                     iconSize: 16,
@@ -1216,7 +1217,7 @@ class ScanResultScreen extends StatelessWidget {
                               ? '${actionLabel(planCall.action)} ${planCall.productName} — ${planCall.shortReason}.'
                               : 'No product changes are called from this scan right now.',
                           style: RituText.bodyMd.copyWith(
-                            color: RituColors.onSurfaceVariant,
+                            color: context.ritu.onSurfaceVariant,
                           ),
                         ),
                       ],
@@ -1231,7 +1232,7 @@ class ScanResultScreen extends StatelessWidget {
     );
   }
 
-  Widget _zoneFromZ(String label, double z) {
+  Widget _zoneFromZ(BuildContext context, String label, double z) {
     final elevated = z >= 1.0;
     final watch = z >= 0.5 && !elevated;
     final status = elevated
@@ -1240,10 +1241,10 @@ class ScanResultScreen extends StatelessWidget {
         ? 'watch'
         : 'calm';
     final color = elevated
-        ? RituColors.secondary
+        ? context.ritu.secondary
         : watch
-        ? RituColors.warning
-        : RituColors.success;
+        ? context.ritu.warning
+        : context.ritu.success;
     final sign = z >= 0 ? '+' : '';
     return _ZoneReading(
       label: label,
@@ -1251,10 +1252,10 @@ class ScanResultScreen extends StatelessWidget {
       valueColor: color,
       progress: ((z + 1) / 3.5).clamp(0.0, 1.0),
       progressColor: elevated
-          ? RituColors.secondaryContainer
+          ? context.ritu.secondaryContainer
           : watch
-          ? RituColors.tertiaryContainer
-          : RituColors.success,
+          ? context.ritu.tertiaryContainer
+          : context.ritu.success,
     );
   }
 }
@@ -1300,7 +1301,7 @@ class _ZoneReading extends StatelessWidget {
           value: progress,
           height: 8,
           color: progressColor,
-          backgroundColor: RituColors.surfaceVariant,
+          backgroundColor: context.ritu.surfaceVariant,
         ),
       ],
     );
@@ -1319,7 +1320,7 @@ class ScanRejectedScreen extends StatelessWidget {
     String title,
     String description,
   })
-  _issue(String reason) {
+  _issue(BuildContext context, String reason) {
     switch (reason) {
       case 'face_not_centered':
         return (
@@ -1394,8 +1395,8 @@ class ScanRejectedScreen extends StatelessWidget {
     final record = scan ?? RituScope.of(context).today?.scan;
     final reasons = record?.rejectionReasons ?? const <String>[];
     final issues = reasons.isEmpty
-        ? [_issue('unknown')]
-        : reasons.map(_issue).toList();
+        ? [_issue(context, 'unknown')]
+        : reasons.map((reason) => _issue(context, reason)).toList();
 
     return RituScaffold(
       aurora: AuroraScene.rejected,
@@ -1424,12 +1425,12 @@ class ScanRejectedScreen extends StatelessWidget {
                   child: DashedOval(
                     width: 128,
                     height: 160,
-                    color: RituColors.warning,
-                    fillColor: RituColors.auroraButter.withValues(alpha: 0.25),
-                    child: const RituIcon(
+                    color: context.ritu.warning,
+                    fillColor: context.ritu.auroraButter.withValues(alpha: 0.25),
+                    child: RituIcon(
                       Symbols.close,
                       size: 30,
-                      color: RituColors.warning,
+                      color: context.ritu.warning,
                     ),
                   ),
                 ),
@@ -1466,7 +1467,7 @@ class ScanRejectedScreen extends StatelessWidget {
               'This rejected attempt is saved in your account but excluded from your baseline.',
               textAlign: TextAlign.center,
               style: RituText.labelSm.copyWith(
-                color: RituColors.onSurfaceVariant,
+                color: context.ritu.onSurfaceVariant,
               ),
             ),
           ],
@@ -1481,11 +1482,11 @@ class ScanRejectedScreen extends StatelessWidget {
               semanticLabel: 'Go back',
               onTap: () => Navigator.of(context).maybePop(),
             ),
-            const RituPill(
+            RituPill(
               label: 'Needs retake',
               shadow: false,
-              backgroundColor: RituColors.tertiaryContainer,
-              foregroundColor: RituColors.onTertiaryContainer,
+              backgroundColor: context.ritu.tertiaryContainer,
+              foregroundColor: context.ritu.onTertiaryContainer,
             ),
           ],
         ),
@@ -1533,7 +1534,7 @@ class _IssueCard extends StatelessWidget {
                 Text(
                   description,
                   style: RituText.bodyMd.copyWith(
-                    color: RituColors.onSurfaceVariant,
+                    color: context.ritu.onSurfaceVariant,
                   ),
                 ),
               ],

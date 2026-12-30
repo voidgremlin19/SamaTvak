@@ -63,7 +63,7 @@ class RituCard extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.all(RituSpacing.md),
     this.radius = RituRadii.xl,
-    this.color = RituColors.surfaceContainerLowest,
+    this.color,
     this.shadow = RituShadows.sm,
     this.border,
     this.width,
@@ -73,7 +73,7 @@ class RituCard extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry? padding;
   final double radius;
-  final Color color;
+  final Color? color;
   final List<BoxShadow> shadow;
   final BoxBorder? border;
   final double? width;
@@ -86,7 +86,7 @@ class RituCard extends StatelessWidget {
       height: height,
       padding: padding,
       decoration: BoxDecoration(
-        color: color,
+        color: color ?? context.ritu.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(radius),
         boxShadow: shadow,
         border: border,
@@ -105,8 +105,8 @@ class RituPill extends StatelessWidget {
       horizontal: RituSpacing.md,
       vertical: RituSpacing.xs,
     ),
-    this.backgroundColor = RituColors.surfaceContainerLowest,
-    this.foregroundColor = RituColors.onSurfaceVariant,
+    this.backgroundColor,
+    this.foregroundColor,
     this.leading,
     this.trailing,
     this.gap = RituSpacing.xs,
@@ -117,8 +117,8 @@ class RituPill extends StatelessWidget {
   final String label;
   final TextStyle textStyle;
   final EdgeInsetsGeometry padding;
-  final Color backgroundColor;
-  final Color foregroundColor;
+  final Color? backgroundColor;
+  final Color? foregroundColor;
   final Widget? leading;
   final Widget? trailing;
   final double gap;
@@ -130,7 +130,7 @@ class RituPill extends StatelessWidget {
     return Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: backgroundColor,
+        color: backgroundColor ?? context.ritu.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(RituRadii.full),
         boxShadow: shadow ? RituShadows.sm : null,
         border: border,
@@ -139,7 +139,12 @@ class RituPill extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (leading != null) ...[leading!, SizedBox(width: gap)],
-          Text(label, style: textStyle.copyWith(color: foregroundColor)),
+          Text(
+            label,
+            style: textStyle.copyWith(
+              color: foregroundColor ?? context.ritu.onSurfaceVariant,
+            ),
+          ),
           if (trailing != null) ...[SizedBox(width: gap), trailing!],
         ],
       ),
@@ -152,7 +157,7 @@ class RituIcon extends StatelessWidget {
     this.icon, {
     super.key,
     this.size = 16,
-    this.color = RituColors.onSurface,
+    this.color,
     this.fill = 0,
     this.weight,
     this.grade,
@@ -161,7 +166,7 @@ class RituIcon extends StatelessWidget {
 
   final IconData icon;
   final double size;
-  final Color color;
+  final Color? color;
   final double fill;
   final double? weight;
   final double? grade;
@@ -172,7 +177,7 @@ class RituIcon extends StatelessWidget {
     return Icon(
       icon,
       size: size,
-      color: color,
+      color: color ?? context.ritu.onSurface,
       fill: fill,
       weight: weight,
       grade: grade,
@@ -185,8 +190,8 @@ class IconBadge extends StatelessWidget {
   const IconBadge({
     super.key,
     required this.icon,
-    this.backgroundColor = RituColors.surfaceVariant,
-    this.iconColor = RituColors.primary,
+    this.backgroundColor,
+    this.iconColor,
     this.size = 40,
     this.iconSize = 16,
     this.radius = RituRadii.md,
@@ -194,8 +199,8 @@ class IconBadge extends StatelessWidget {
   });
 
   final IconData icon;
-  final Color backgroundColor;
-  final Color iconColor;
+  final Color? backgroundColor;
+  final Color? iconColor;
   final double size;
   final double iconSize;
   final double radius;
@@ -207,11 +212,16 @@ class IconBadge extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: backgroundColor,
+        color: backgroundColor ?? context.ritu.surfaceVariant,
         borderRadius: BorderRadius.circular(radius),
       ),
       alignment: Alignment.center,
-      child: RituIcon(icon, size: iconSize, color: iconColor, fill: fill),
+      child: RituIcon(
+        icon,
+        size: iconSize,
+        color: iconColor ?? context.ritu.primary,
+        fill: fill,
+      ),
     );
   }
 }
@@ -223,7 +233,7 @@ class IconCircleButton extends StatelessWidget {
     required this.semanticLabel,
     this.onTap,
     this.iconSize = 15,
-    this.iconColor = RituColors.onSurface,
+    this.iconColor,
     this.size = 40,
   });
 
@@ -231,7 +241,7 @@ class IconCircleButton extends StatelessWidget {
   final String semanticLabel;
   final VoidCallback? onTap;
   final double iconSize;
-  final Color iconColor;
+  final Color? iconColor;
   final double size;
 
   @override
@@ -244,8 +254,8 @@ class IconCircleButton extends StatelessWidget {
         child: Container(
           width: size,
           height: size,
-          decoration: const BoxDecoration(
-            color: RituColors.surfaceContainerLowest,
+          decoration: BoxDecoration(
+            color: context.ritu.surfaceContainerLowest,
             shape: BoxShape.circle,
             boxShadow: RituShadows.sm,
           ),
@@ -301,7 +311,7 @@ class PrimaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconWidget = icon == null
         ? null
-        : RituIcon(icon!, size: 16, color: RituColors.primaryContainer);
+        : RituIcon(icon!, size: 16, color: context.ritu.primaryContainer);
     return Pressable(
       onTap: enabled ? onTap : null,
       semanticLabel: semanticLabel ?? label,
@@ -314,7 +324,7 @@ class PrimaryButton extends StatelessWidget {
             vertical: RituSpacing.md,
           ),
           decoration: BoxDecoration(
-            color: RituColors.surfaceContainerLowest,
+            color: context.ritu.surfaceContainerLowest,
             borderRadius: BorderRadius.circular(RituRadii.full),
             boxShadow: RituShadows.md,
           ),
@@ -350,10 +360,10 @@ class RituChip extends StatelessWidget {
       vertical: RituSpacing.sm,
     ),
     this.tabularNums = false,
-    this.selectedBackgroundColor = RituColors.primaryContainer,
-    this.selectedForegroundColor = RituColors.onPrimaryContainer,
-    this.backgroundColor = RituColors.surfaceContainerLowest,
-    this.foregroundColor = RituColors.onSurface,
+    this.selectedBackgroundColor,
+    this.selectedForegroundColor,
+    this.backgroundColor,
+    this.foregroundColor,
     this.shadow = true,
   });
 
@@ -363,16 +373,18 @@ class RituChip extends StatelessWidget {
   final TextStyle textStyle;
   final EdgeInsetsGeometry padding;
   final bool tabularNums;
-  final Color selectedBackgroundColor;
-  final Color selectedForegroundColor;
-  final Color backgroundColor;
-  final Color foregroundColor;
+  final Color? selectedBackgroundColor;
+  final Color? selectedForegroundColor;
+  final Color? backgroundColor;
+  final Color? foregroundColor;
   final bool shadow;
 
   @override
   Widget build(BuildContext context) {
     final style = textStyle.copyWith(
-      color: selected ? selectedForegroundColor : foregroundColor,
+      color: selected
+          ? selectedForegroundColor ?? context.ritu.onPrimaryContainer
+          : foregroundColor ?? context.ritu.onSurface,
       fontFeatures: tabularNums ? const [FontFeature.tabularFigures()] : null,
     );
     return Pressable(
@@ -383,7 +395,9 @@ class RituChip extends StatelessWidget {
         curve: _stateCurve,
         padding: padding,
         decoration: BoxDecoration(
-          color: selected ? selectedBackgroundColor : backgroundColor,
+          color: selected
+              ? selectedBackgroundColor ?? context.ritu.primaryContainer
+              : backgroundColor ?? context.ritu.surfaceContainerLowest,
           borderRadius: BorderRadius.circular(RituRadii.full),
           boxShadow: shadow ? RituShadows.sm : null,
         ),
@@ -427,14 +441,14 @@ class RituProgressBar extends StatelessWidget {
     super.key,
     required this.value,
     this.height = 8,
-    this.color = RituColors.primaryContainer,
-    this.backgroundColor = RituColors.surfaceVariant,
+    this.color,
+    this.backgroundColor,
   });
 
   final double value;
   final double height;
-  final Color color;
-  final Color backgroundColor;
+  final Color? color;
+  final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -445,7 +459,11 @@ class RituProgressBar extends StatelessWidget {
         borderRadius: BorderRadius.circular(RituRadii.full),
         child: Stack(
           children: [
-            Positioned.fill(child: ColoredBox(color: backgroundColor)),
+            Positioned.fill(
+              child: ColoredBox(
+                color: backgroundColor ?? context.ritu.surfaceVariant,
+              ),
+            ),
             Positioned.fill(
               child: Align(
                 alignment: Alignment.centerLeft,
@@ -454,7 +472,7 @@ class RituProgressBar extends StatelessWidget {
                   heightFactor: 1,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: color,
+                      color: color ?? context.ritu.primaryContainer,
                       borderRadius: BorderRadius.circular(RituRadii.full),
                     ),
                   ),
@@ -496,8 +514,8 @@ class RituToggle extends StatelessWidget {
           padding: const EdgeInsets.all(RituSpacing.xs),
           decoration: BoxDecoration(
             color: value
-                ? RituColors.primaryContainer
-                : RituColors.surfaceContainerHigh,
+                ? context.ritu.primaryContainer
+                : context.ritu.surfaceContainerHigh,
             borderRadius: BorderRadius.circular(RituRadii.full),
           ),
           child: AnimatedAlign(
@@ -509,8 +527,8 @@ class RituToggle extends StatelessWidget {
               height: 20,
               decoration: BoxDecoration(
                 color: value
-                    ? RituColors.onPrimary
-                    : RituColors.surfaceContainerLowest,
+                    ? context.ritu.onPrimary
+                    : context.ritu.surfaceContainerLowest,
                 shape: BoxShape.circle,
                 boxShadow: RituShadows.sm,
               ),
@@ -544,11 +562,11 @@ class RituRadioCard extends StatelessWidget {
         curve: _stateCurve,
         padding: const EdgeInsets.all(RituSpacing.md),
         decoration: BoxDecoration(
-          color: RituColors.surfaceContainerLowest,
+          color: context.ritu.surfaceContainerLowest,
           borderRadius: BorderRadius.circular(RituRadii.xl),
           boxShadow: RituShadows.sm,
           border: Border.all(
-            color: selected ? RituColors.primaryContainer : Colors.transparent,
+            color: selected ? context.ritu.primaryContainer : Colors.transparent,
             width: selected ? 2 : 1,
           ),
         ),
@@ -559,11 +577,11 @@ class RituRadioCard extends StatelessWidget {
               height: 18,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: selected ? RituColors.primary : Colors.transparent,
+                color: selected ? context.ritu.primary : Colors.transparent,
                 border: Border.all(
                   color: selected
-                      ? RituColors.primary
-                      : RituColors.outlineVariant,
+                      ? context.ritu.primary
+                      : context.ritu.outlineVariant,
                   width: 1.5,
                 ),
               ),
@@ -572,8 +590,8 @@ class RituRadioCard extends StatelessWidget {
                   ? Container(
                       width: 6,
                       height: 6,
-                      decoration: const BoxDecoration(
-                        color: RituColors.onPrimary,
+                      decoration: BoxDecoration(
+                        color: context.ritu.onPrimary,
                         shape: BoxShape.circle,
                       ),
                     )
@@ -619,9 +637,9 @@ class RituInputField extends StatelessWidget {
     final decoration = InputDecoration(
       isDense: true,
       hintText: hintText,
-      hintStyle: style.copyWith(color: RituColors.outline),
+      hintStyle: style.copyWith(color: context.ritu.outline),
       filled: true,
-      fillColor: RituColors.surfaceContainerLow,
+      fillColor: context.ritu.surfaceContainerLow,
       contentPadding: const EdgeInsets.symmetric(
         horizontal: RituSpacing.md,
         vertical: RituSpacing.sm,
@@ -640,7 +658,7 @@ class RituInputField extends StatelessWidget {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(RituRadii.lg),
-        borderSide: const BorderSide(color: RituColors.primary, width: 2),
+        borderSide: BorderSide(color: context.ritu.primary, width: 2),
       ),
     );
     return TextField(
@@ -652,8 +670,8 @@ class RituInputField extends StatelessWidget {
       autofocus: autofocus,
       obscureText: obscureText,
       enabled: enabled,
-      style: style.copyWith(color: RituColors.onSurface),
-      cursorColor: RituColors.primary,
+      style: style.copyWith(color: context.ritu.onSurface),
+      cursorColor: context.ritu.primary,
       decoration: decoration,
     );
   }
@@ -675,7 +693,7 @@ class RituLabeledField extends StatelessWidget {
           Text(
             label,
             style: RituText.labelSm.copyWith(
-              color: RituColors.onSurfaceVariant,
+              color: context.ritu.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: RituSpacing.xs),
@@ -704,7 +722,7 @@ class RituTextArea extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: RituColors.surfaceContainerLowest,
+        color: context.ritu.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(RituRadii.xl),
         boxShadow: RituShadows.sm,
       ),
@@ -712,11 +730,11 @@ class RituTextArea extends StatelessWidget {
         controller: controller,
         minLines: minLines,
         maxLines: maxLines,
-        style: RituText.bodyMd.copyWith(color: RituColors.onSurface),
-        cursorColor: RituColors.primary,
+        style: RituText.bodyMd.copyWith(color: context.ritu.onSurface),
+        cursorColor: context.ritu.primary,
         decoration: InputDecoration(
           hintText: hintText,
-          hintStyle: RituText.bodyMd.copyWith(color: RituColors.outline),
+          hintStyle: RituText.bodyMd.copyWith(color: context.ritu.outline),
           contentPadding: const EdgeInsets.all(RituSpacing.md),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(RituRadii.xl),
@@ -728,7 +746,7 @@ class RituTextArea extends StatelessWidget {
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(RituRadii.xl),
-            borderSide: const BorderSide(color: RituColors.primary, width: 2),
+            borderSide: BorderSide(color: context.ritu.primary, width: 2),
           ),
         ),
       ),

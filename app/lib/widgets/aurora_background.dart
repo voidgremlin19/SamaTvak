@@ -33,7 +33,7 @@ class AuroraBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final orbs = _orbsFor(scene);
+    final orbs = _orbsFor(scene, context.ritu);
     return IgnorePointer(
       child: ClipRect(
         child: LayoutBuilder(
@@ -93,101 +93,101 @@ class _Orb {
   final double? bottom;
 }
 
-List<_Orb> _orbsFor(AuroraScene scene) {
-  const blush = RituColors.auroraBlush;
-  const lavender = RituColors.auroraLavender;
-  const butter = RituColors.auroraButter;
+List<_Orb> _orbsFor(AuroraScene scene, RituPalette palette) {
+  final blush = palette.auroraBlush;
+  final lavender = palette.auroraLavender;
+  final butter = palette.auroraButter;
 
   return switch (scene) {
-    AuroraScene.splash => const [
+    AuroraScene.splash => [
       _Orb(size: 288, color: blush, alpha: .45, left: -64, top: -64),
       _Orb(size: 320, color: lavender, alpha: .50, right: -80, top: 96),
       _Orb(size: 288, color: butter, alpha: .35, left: 40, bottom: -64),
     ],
-    AuroraScene.welcomePrivate => const [
+    AuroraScene.welcomePrivate => [
       _Orb(size: 288, color: lavender, alpha: .50, right: -48, top: -64),
       _Orb(size: 288, color: blush, alpha: .40, left: -80, top: 112),
       _Orb(size: 256, color: butter, alpha: .35, right: 32, bottom: -64),
     ],
-    AuroraScene.welcomeHeadsUp => const [
+    AuroraScene.welcomeHeadsUp => [
       _Orb(size: 288, color: butter, alpha: .40, left: -48, top: -64),
       _Orb(size: 320, color: blush, alpha: .45, right: -80, top: 112),
       _Orb(size: 288, color: lavender, alpha: .45, left: 40, bottom: -64),
     ],
-    AuroraScene.anchor => const [
+    AuroraScene.anchor => [
       _Orb(size: 288, color: blush, alpha: .40, right: -48, top: -48),
       _Orb(size: 288, color: lavender, alpha: .45, left: -64, top: 294),
       _Orb(size: 256, color: butter, alpha: .35, right: 32, bottom: -64),
     ],
-    AuroraScene.onboarding => const [
+    AuroraScene.onboarding => [
       _Orb(size: 288, color: blush, alpha: .40, left: -48, top: -48),
       _Orb(size: 288, color: lavender, alpha: .45, right: -64, top: 294),
       _Orb(size: 256, color: butter, alpha: .35, left: 40, bottom: -64),
     ],
-    AuroraScene.scan => const [
+    AuroraScene.scan => [
       _Orb(size: 288, color: blush, alpha: .40, left: -48, top: -48),
       _Orb(size: 288, color: lavender, alpha: .45, right: -64, top: 160),
       _Orb(size: 256, color: butter, alpha: .35, left: 32, bottom: -64),
     ],
-    AuroraScene.today => const [
+    AuroraScene.today => [
       _Orb(size: 288, color: lavender, alpha: .45, right: -48, top: -48),
       _Orb(size: 256, color: blush, alpha: .35, left: -64, top: 208),
     ],
-    AuroraScene.curve => const [
+    AuroraScene.curve => [
       _Orb(size: 288, color: lavender, alpha: .45, left: -48, top: -48),
       _Orb(size: 256, color: blush, alpha: .35, right: -56, bottom: 112),
     ],
-    AuroraScene.shelf => const [
+    AuroraScene.shelf => [
       _Orb(size: 288, color: blush, alpha: .40, right: -48, top: -48),
       _Orb(size: 288, color: lavender, alpha: .45, left: -64, top: 192),
       _Orb(size: 256, color: butter, alpha: .35, right: 32, bottom: 96),
     ],
-    AuroraScene.scanResult => const [
+    AuroraScene.scanResult => [
       _Orb(size: 288, color: blush, alpha: .40, right: -48, top: -48),
       _Orb(size: 288, color: lavender, alpha: .45, left: -64, top: 176),
       _Orb(size: 256, color: butter, alpha: .35, right: 32, bottom: -64),
     ],
-    AuroraScene.signup => const [
+    AuroraScene.signup => [
       _Orb(size: 288, color: blush, alpha: .45, left: -64, top: -64),
       _Orb(size: 320, color: lavender, alpha: .50, right: -80, top: 96),
       _Orb(size: 288, color: butter, alpha: .35, left: 40, bottom: -64),
     ],
-    AuroraScene.notifications => const [
+    AuroraScene.notifications => [
       _Orb(size: 288, color: blush, alpha: .45, right: -64, top: -64),
       _Orb(size: 320, color: lavender, alpha: .50, left: -80, top: 112),
       _Orb(size: 288, color: butter, alpha: .35, right: 40, bottom: -64),
     ],
-    AuroraScene.period => const [
+    AuroraScene.period => [
       _Orb(size: 288, color: blush, alpha: .40, left: -48, top: -48),
       _Orb(size: 288, color: lavender, alpha: .45, right: -64, top: 160),
       _Orb(size: 256, color: butter, alpha: .35, left: 40, bottom: -64),
     ],
-    AuroraScene.rejected => const [
+    AuroraScene.rejected => [
       _Orb(size: 288, color: blush, alpha: .45, right: -48, top: -48),
       _Orb(size: 288, color: lavender, alpha: .45, left: -64, top: 128),
       _Orb(size: 256, color: butter, alpha: .35, right: 40, bottom: -64),
     ],
-    AuroraScene.breakout => const [
+    AuroraScene.breakout => [
       _Orb(size: 288, color: blush, alpha: .40, left: -48, top: -48),
       _Orb(size: 288, color: lavender, alpha: .45, right: -64, top: 160),
       _Orb(size: 256, color: butter, alpha: .35, left: 32, bottom: -64),
     ],
-    AuroraScene.checkIn => const [
+    AuroraScene.checkIn => [
       _Orb(size: 288, color: blush, alpha: .40, right: -48, top: -48),
       _Orb(size: 288, color: lavender, alpha: .45, left: -64, top: 160),
       _Orb(size: 256, color: butter, alpha: .35, right: 32, bottom: -64),
     ],
-    AuroraScene.logChange => const [
+    AuroraScene.logChange => [
       _Orb(size: 288, color: blush, alpha: .40, left: -48, top: -48),
       _Orb(size: 288, color: lavender, alpha: .45, right: -64, top: 160),
       _Orb(size: 256, color: butter, alpha: .35, left: 32, bottom: -64),
     ],
-    AuroraScene.addProduct => const [
+    AuroraScene.addProduct => [
       _Orb(size: 288, color: blush, alpha: .40, right: -48, top: -48),
       _Orb(size: 288, color: lavender, alpha: .45, left: -64, top: 160),
       _Orb(size: 256, color: butter, alpha: .35, right: 32, bottom: -64),
     ],
-    AuroraScene.settings => const [
+    AuroraScene.settings => [
       _Orb(size: 288, color: blush, alpha: .40, left: -48, top: -48),
       _Orb(size: 288, color: lavender, alpha: .45, right: -64, top: 160),
       _Orb(size: 256, color: butter, alpha: .35, left: 32, bottom: 96),

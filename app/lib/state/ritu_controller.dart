@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../data/api.dart';
 import '../data/models.dart';
+import '../notifications/reminder_service.dart';
 
 String describeError(Object error) {
   if (error is RituApiException) return error.message;
@@ -11,10 +12,16 @@ String describeError(Object error) {
 }
 
 class RituController extends ChangeNotifier {
-  RituController({required this.backend, required this.sessionStore});
+  RituController({
+    required this.backend,
+    required this.sessionStore,
+    ReminderService? reminders,
+  }) : reminders = reminders ?? const NoopReminderService();
 
   final RituBackend backend;
   final SessionStore sessionStore;
+  final ReminderService reminders;
+  bool? _reminderSyncState;
 
   String? _token;
   UserProfile? user;
@@ -137,6 +144,12 @@ class RituController extends ChangeNotifier {
     periods = null;
     recentLogs = const [];
     _error = null;
+    _reminderSyncState = null;
+    try {
+      await reminders.sync(enabled: false);
+    } catch (_) {
+      // Reminder cleanup must never block sign-out.
+    }
     try {
       await sessionStore.clearToken();
     } catch (_) {
@@ -181,6 +194,7 @@ class RituController extends ChangeNotifier {
       periods = results[4] as PeriodsData;
       recentLogs = results[5] as List<DailyLog>;
       _error = null;
+      await _syncReminders(user?.remindersEnabled ?? false);
     } on RituApiException catch (error) {
       if (error.isUnauthorized) {
         await _clearSession();
@@ -204,10 +218,29 @@ class RituController extends ChangeNotifier {
     }
   }
 
+  Future<void> _syncReminders(
+    bool enabled, {
+    bool requestPermission = false,
+  }) async {
+    if (!requestPermission && _reminderSyncState == enabled) return;
+    _reminderSyncState = enabled;
+    await reminders.sync(
+      enabled: enabled,
+      requestPermission: requestPermission,
+    );
+  }
+
   Future<void> updateProfile(Map<String, Object?> fields) async {
     await _guard(() async {
       user = await backend.updateProfile(fields);
     });
+    if (fields.containsKey('remindersEnabled')) {
+      _reminderSyncState = null;
+      await _syncReminders(
+        user?.remindersEnabled ?? false,
+        requestPermission: true,
+      );
+    }
     await refreshAll();
   }
 

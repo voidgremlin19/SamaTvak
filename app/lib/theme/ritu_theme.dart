@@ -35,6 +35,161 @@ abstract final class RituColors {
   static const onError = Color(0xFFFFFFFF);
 }
 
+/// Theme-driven colour set. Use `context.ritu` to read the active palette.
+class RituPalette extends ThemeExtension<RituPalette> {
+  const RituPalette({
+    required this.primary,
+    required this.onPrimary,
+    required this.primaryContainer,
+    required this.onPrimaryContainer,
+    required this.secondary,
+    required this.onSecondary,
+    required this.secondaryContainer,
+    required this.onSecondaryContainer,
+    required this.tertiary,
+    required this.onTertiary,
+    required this.tertiaryContainer,
+    required this.onTertiaryContainer,
+    required this.surface,
+    required this.surfaceContainerLowest,
+    required this.surfaceContainerLow,
+    required this.surfaceContainer,
+    required this.surfaceContainerHigh,
+    required this.surfaceVariant,
+    required this.onSurface,
+    required this.onSurfaceVariant,
+    required this.outline,
+    required this.outlineVariant,
+    required this.auroraBlush,
+    required this.auroraPetal,
+    required this.auroraLavender,
+    required this.auroraButter,
+    required this.success,
+    required this.onSuccess,
+    required this.warning,
+    required this.onWarning,
+    required this.error,
+    required this.onError,
+  });
+
+  final Color primary;
+  final Color onPrimary;
+  final Color primaryContainer;
+  final Color onPrimaryContainer;
+  final Color secondary;
+  final Color onSecondary;
+  final Color secondaryContainer;
+  final Color onSecondaryContainer;
+  final Color tertiary;
+  final Color onTertiary;
+  final Color tertiaryContainer;
+  final Color onTertiaryContainer;
+  final Color surface;
+  final Color surfaceContainerLowest;
+  final Color surfaceContainerLow;
+  final Color surfaceContainer;
+  final Color surfaceContainerHigh;
+  final Color surfaceVariant;
+  final Color onSurface;
+  final Color onSurfaceVariant;
+  final Color outline;
+  final Color outlineVariant;
+  final Color auroraBlush;
+  final Color auroraPetal;
+  final Color auroraLavender;
+  final Color auroraButter;
+  final Color success;
+  final Color onSuccess;
+  final Color warning;
+  final Color onWarning;
+  final Color error;
+  final Color onError;
+
+  static const light = RituPalette(
+    primary: RituColors.primary,
+    onPrimary: RituColors.onPrimary,
+    primaryContainer: RituColors.primaryContainer,
+    onPrimaryContainer: RituColors.onPrimaryContainer,
+    secondary: RituColors.secondary,
+    onSecondary: RituColors.onSecondary,
+    secondaryContainer: RituColors.secondaryContainer,
+    onSecondaryContainer: RituColors.onSecondaryContainer,
+    tertiary: RituColors.tertiary,
+    onTertiary: RituColors.onTertiary,
+    tertiaryContainer: RituColors.tertiaryContainer,
+    onTertiaryContainer: RituColors.onTertiaryContainer,
+    surface: RituColors.surface,
+    surfaceContainerLowest: RituColors.surfaceContainerLowest,
+    surfaceContainerLow: RituColors.surfaceContainerLow,
+    surfaceContainer: RituColors.surfaceContainer,
+    surfaceContainerHigh: RituColors.surfaceContainerHigh,
+    surfaceVariant: RituColors.surfaceVariant,
+    onSurface: RituColors.onSurface,
+    onSurfaceVariant: RituColors.onSurfaceVariant,
+    outline: RituColors.outline,
+    outlineVariant: RituColors.outlineVariant,
+    auroraBlush: RituColors.auroraBlush,
+    auroraPetal: RituColors.auroraPetal,
+    auroraLavender: RituColors.auroraLavender,
+    auroraButter: RituColors.auroraButter,
+    success: RituColors.success,
+    onSuccess: RituColors.onSuccess,
+    warning: RituColors.warning,
+    onWarning: RituColors.onWarning,
+    error: RituColors.error,
+    onError: RituColors.onError,
+  );
+
+  static const dark = RituPalette(
+    primary: Color(0xFFB4AAFF),
+    onPrimary: Color(0xFF201A66),
+    primaryContainer: Color(0xFF6B60F0),
+    onPrimaryContainer: Color(0xFFF4F0FF),
+    secondary: Color(0xFFFFB0C8),
+    onSecondary: Color(0xFF5E1130),
+    secondaryContainer: Color(0xFF8A3A58),
+    onSecondaryContainer: Color(0xFFFFD9E3),
+    tertiary: Color(0xFFFFC88F),
+    onTertiary: Color(0xFF4A2800),
+    tertiaryContainer: Color(0xFF6E4A1E),
+    onTertiaryContainer: Color(0xFFFFE2C2),
+    surface: Color(0xFF121018),
+    surfaceContainerLowest: Color(0xFF1D1A27),
+    surfaceContainerLow: Color(0xFF23202F),
+    surfaceContainer: Color(0xFF0C0A12),
+    surfaceContainerHigh: Color(0xFF2A2638),
+    surfaceVariant: Color(0xFF353149),
+    onSurface: Color(0xFFF2EFF9),
+    onSurfaceVariant: Color(0xFFBDB8CF),
+    outline: Color(0xFF918DA6),
+    outlineVariant: Color(0xFF45415A),
+    auroraBlush: Color(0xFF6B3550),
+    auroraPetal: Color(0xFF7A3850),
+    auroraLavender: Color(0xFF46439A),
+    auroraButter: Color(0xFF6A5233),
+    success: Color(0xFF6BD6A3),
+    onSuccess: Color(0xFF06301E),
+    warning: Color(0xFFF2B36B),
+    onWarning: Color(0xFF3E2300),
+    error: Color(0xFFFFB4AB),
+    onError: Color(0xFF690005),
+  );
+
+  @override
+  RituPalette copyWith() => this;
+
+  @override
+  RituPalette lerp(covariant ThemeExtension<RituPalette>? other, double t) {
+    if (other is! RituPalette) return this;
+    return t < 0.5 ? this : other;
+  }
+}
+
+extension RituPaletteContext on BuildContext {
+  RituPalette get ritu =>
+      Theme.of(this).extension<RituPalette>() ?? RituPalette.light;
+}
+
 abstract final class RituRadii {
   static const sm = 8.0;
   static const base = 12.0;
@@ -74,7 +229,6 @@ abstract final class RituText {
     height: 46 / 40,
     letterSpacing: -0.5,
     fontWeight: FontWeight.w700,
-    color: RituColors.onSurface,
   );
 
   static const displayLgMobile = TextStyle(
@@ -83,7 +237,6 @@ abstract final class RituText {
     height: 36 / 30,
     letterSpacing: -0.3,
     fontWeight: FontWeight.w700,
-    color: RituColors.onSurface,
   );
 
   static const headlineLg = TextStyle(
@@ -92,7 +245,6 @@ abstract final class RituText {
     height: 38 / 32,
     letterSpacing: -0.3,
     fontWeight: FontWeight.w700,
-    color: RituColors.onSurface,
   );
 
   static const headlineLgMobile = TextStyle(
@@ -101,7 +253,6 @@ abstract final class RituText {
     height: 32 / 26,
     letterSpacing: -0.2,
     fontWeight: FontWeight.w700,
-    color: RituColors.onSurface,
   );
 
   static const headlineSm = TextStyle(
@@ -110,7 +261,6 @@ abstract final class RituText {
     height: 26 / 20,
     letterSpacing: -0.1,
     fontWeight: FontWeight.w700,
-    color: RituColors.onSurface,
   );
 
   static const titleMd = TextStyle(
@@ -119,7 +269,6 @@ abstract final class RituText {
     height: 22 / 16,
     letterSpacing: 0,
     fontWeight: FontWeight.w600,
-    color: RituColors.onSurface,
   );
 
   static const bodyLg = TextStyle(
@@ -128,7 +277,6 @@ abstract final class RituText {
     height: 22 / 15,
     letterSpacing: 0,
     fontWeight: FontWeight.w400,
-    color: RituColors.onSurface,
   );
 
   static const bodyMd = TextStyle(
@@ -137,7 +285,6 @@ abstract final class RituText {
     height: 18 / 13,
     letterSpacing: 0,
     fontWeight: FontWeight.w400,
-    color: RituColors.onSurface,
   );
 
   static const labelLg = TextStyle(
@@ -146,7 +293,6 @@ abstract final class RituText {
     height: 20 / 14,
     letterSpacing: 0.2,
     fontWeight: FontWeight.w600,
-    color: RituColors.onSurface,
   );
 
   static const labelSm = TextStyle(
@@ -155,63 +301,69 @@ abstract final class RituText {
     height: 16 / 12,
     letterSpacing: 0.4,
     fontWeight: FontWeight.w600,
-    color: RituColors.onSurface,
   );
 }
 
-ThemeData buildRituTheme() {
-  const scheme = ColorScheme(
-    brightness: Brightness.light,
-    primary: RituColors.primary,
-    onPrimary: RituColors.onPrimary,
-    primaryContainer: RituColors.primaryContainer,
-    onPrimaryContainer: RituColors.onPrimaryContainer,
-    secondary: RituColors.secondary,
-    onSecondary: RituColors.onSecondary,
-    secondaryContainer: RituColors.secondaryContainer,
-    onSecondaryContainer: RituColors.onSecondaryContainer,
-    tertiary: RituColors.tertiary,
-    onTertiary: RituColors.onTertiary,
-    tertiaryContainer: RituColors.tertiaryContainer,
-    onTertiaryContainer: RituColors.onTertiaryContainer,
-    error: RituColors.error,
-    onError: RituColors.onError,
-    surface: RituColors.surface,
-    onSurface: RituColors.onSurface,
-    surfaceContainerLowest: RituColors.surfaceContainerLowest,
-    surfaceContainerLow: RituColors.surfaceContainerLow,
-    surfaceContainer: RituColors.surfaceContainer,
-    surfaceContainerHigh: RituColors.surfaceContainerHigh,
-    surfaceContainerHighest: RituColors.surfaceVariant,
-    onSurfaceVariant: RituColors.onSurfaceVariant,
-    outline: RituColors.outline,
-    outlineVariant: RituColors.outlineVariant,
+ThemeData buildRituTheme({Brightness brightness = Brightness.light}) {
+  final palette = brightness == Brightness.dark
+      ? RituPalette.dark
+      : RituPalette.light;
+  final scheme = ColorScheme(
+    brightness: brightness,
+    primary: palette.primary,
+    onPrimary: palette.onPrimary,
+    primaryContainer: palette.primaryContainer,
+    onPrimaryContainer: palette.onPrimaryContainer,
+    secondary: palette.secondary,
+    onSecondary: palette.onSecondary,
+    secondaryContainer: palette.secondaryContainer,
+    onSecondaryContainer: palette.onSecondaryContainer,
+    tertiary: palette.tertiary,
+    onTertiary: palette.onTertiary,
+    tertiaryContainer: palette.tertiaryContainer,
+    onTertiaryContainer: palette.onTertiaryContainer,
+    error: palette.error,
+    onError: palette.onError,
+    surface: palette.surface,
+    onSurface: palette.onSurface,
+    surfaceContainerLowest: palette.surfaceContainerLowest,
+    surfaceContainerLow: palette.surfaceContainerLow,
+    surfaceContainer: palette.surfaceContainer,
+    surfaceContainerHigh: palette.surfaceContainerHigh,
+    surfaceContainerHighest: palette.surfaceVariant,
+    onSurfaceVariant: palette.onSurfaceVariant,
+    outline: palette.outline,
+    outlineVariant: palette.outlineVariant,
   );
+
+  TextStyle ink(TextStyle style) => style.copyWith(color: palette.onSurface);
 
   return ThemeData(
     useMaterial3: true,
+    brightness: brightness,
     colorScheme: scheme,
-    scaffoldBackgroundColor: RituColors.surface,
+    extensions: [palette],
+    scaffoldBackgroundColor: palette.surface,
     fontFamily: RituText.family,
     splashFactory: NoSplash.splashFactory,
     highlightColor: Colors.transparent,
     hoverColor: Colors.transparent,
-    textSelectionTheme: const TextSelectionThemeData(
-      cursorColor: RituColors.primary,
-      selectionColor: Color(0x336359E8),
-      selectionHandleColor: RituColors.primary,
+    textSelectionTheme: TextSelectionThemeData(
+      cursorColor: palette.primary,
+      selectionColor: palette.primary.withValues(alpha: 0.2),
+      selectionHandleColor: palette.primary,
     ),
-    textTheme: const TextTheme(
-      displayLarge: RituText.displayLg,
-      displayMedium: RituText.displayLgMobile,
-      headlineLarge: RituText.headlineLg,
-      headlineMedium: RituText.headlineLgMobile,
-      headlineSmall: RituText.headlineSm,
-      titleMedium: RituText.titleMd,
-      bodyLarge: RituText.bodyLg,
-      bodyMedium: RituText.bodyMd,
-      labelLarge: RituText.labelLg,
-      labelSmall: RituText.labelSm,
+    textTheme: TextTheme(
+      displayLarge: ink(RituText.displayLg),
+      displayMedium: ink(RituText.displayLgMobile),
+      headlineLarge: ink(RituText.headlineLg),
+      headlineMedium: ink(RituText.headlineLgMobile),
+      headlineSmall: ink(RituText.headlineSm),
+      titleMedium: ink(RituText.titleMd),
+      bodyLarge: ink(RituText.bodyLg),
+      bodyMedium: ink(RituText.bodyMd),
+      labelLarge: ink(RituText.labelLg),
+      labelSmall: ink(RituText.labelSm),
     ),
   );
 }
