@@ -1,0 +1,23 @@
+abstract final class RituRoutes {
+  static const splash = '/';
+  static const welcomeRhythm = '/welcome/rhythm';
+  static const welcomePrivate = '/welcome/private';
+  static const welcomeHeadsUp = '/welcome/heads-up';
+  static const anchorIntro = '/anchor-intro';
+  static const cycleOnboarding = '/cycle-onboarding';
+  static const signup = '/signup';
+  static const notifications = '/notifications';
+  static const scan = '/scan';
+  static const scanResult = '/scan-result';
+  static const scanRejected = '/scan-rejected';
+  static const today = '/today';
+  static const curve = '/curve';
+  static const shelf = '/shelf';
+  static const settings = '/settings';
+  static const editProfile = '/edit-profile';
+  static const logPeriod = '/log-period';
+  static const breakoutReport = '/breakout-report';
+  static const weeklyCheckIn = '/weekly-check-in';
+  static const logChange = '/log-change';
+  static const addProduct = '/add-product';
+}
